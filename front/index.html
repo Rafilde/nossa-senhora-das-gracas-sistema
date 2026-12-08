@@ -1,0 +1,1572 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Agenda de Aulas | Capelania Nossa Senhora das Graças</title>
+<meta name="claude:search" content="Agenda de aulas e eventos da catequese da Capelania Nossa Senhora das Graças. Tem calendário mensal, cadastro de alunos, chamada de frequência e painel do aluno. Também conhecida como sistema de gerenciamento da catequese ou agenda de catequistas.">
+
+<style>
+:root{font-family:"Segoe UI",Inter,system-ui,sans-serif;color:#223443;background:#eef4f9;--navy:#244d70;--wine:#793c4b;--line:#dfe4e8;--muted:#63717b;--step:44px;color-scheme:light}
+*{box-sizing:border-box}body{margin:0;font-size:16px}button,input,select,textarea{font:inherit;color:inherit}
+button{min-height:44px;min-width:44px;cursor:pointer;border:1px solid #ccd4da;background:white;border-radius:4px;padding:0 14px;font-size:.875rem;font-weight:550;transition:background .15s}
+button:hover{background:#f0f3f5}button:disabled{cursor:default;opacity:.5}button.primary{background:var(--navy);border-color:var(--navy);color:#fff}button.primary:hover{background:#35566d}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #a87b29;outline-offset:2px}
+[hidden]{display:none!important}.danger,.error{color:#96354b}.error:empty{display:none}
+header{height:76px;border-bottom:1px solid #9fbed4;background:linear-gradient(115deg,#d9edf6 0%,#c5dfef 46%,#b0cde3 100%);box-shadow:0 1px 0 #ffffffb3 inset;position:relative;z-index:5}
+.brand{height:100%;display:flex;align-items:center;gap:12px;padding:10px 24px}
+.brand img{width:38px;height:48px;object-fit:contain;filter:drop-shadow(0 1px 2px #305b7020)}
+.brand b{font-family:Georgia,serif;font-size:18px;font-weight:500;color:#173f60;letter-spacing:-.15px}.brand small{display:block;font-size:12px;letter-spacing:.04em;color:#345d79;margin-top:4px}
+.header-actions{margin-left:auto;display:flex;align-items:center;gap:8px}.header-actions button{border:1px solid #ffffff80;background:#ffffff4d;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-radius:7px;color:#234f70;box-shadow:0 1px 0 #ffffff9c inset}.header-actions button:hover{background:#ffffff80}
+#connectionBtn{font-size:.875rem;color:#234f70;padding-inline:16px}#settingsBtn{width:44px;padding:0;display:grid;place-items:center}
+.shell{display:grid;grid-template-columns:224px minmax(0,1fr);height:calc(100dvh - 76px);background:radial-gradient(ellipse at 12% 0%,#dae9f5 0,transparent 52%),#f3f7fa}
+aside{border-right:1px solid #d1e0eb;padding:26px 20px;background:#f8fbfda8;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);display:flex;flex-direction:column;gap:28px;box-shadow:1px 0 0 #ffffffb3 inset}
+.section-name{font-size:.75rem;letter-spacing:.08em;color:var(--muted);text-transform:uppercase;font-weight:600;margin:0 0 14px}
+.active-section{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:650;color:var(--navy);border-left:2px solid var(--wine);padding:7px 0 7px 12px;margin-left:-20px}
+.mini-title{display:flex;justify-content:space-between;align-items:center;font-size:14px;font-weight:600;margin-bottom:12px;gap:8px}.mini-title>span{line-height:1.45}.mini-title>div{display:flex;flex:none}.mini-title button{border:0;background:transparent;padding:0;min-width:30px;min-height:36px}
+.mini-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:1px}
+.mini-grid span{font-size:12px;color:var(--muted);text-align:center;padding:6px 0}
+.mini-grid button{font-size:12px;padding:0;border:0;border-radius:50%;min-width:0;min-height:28px;width:26px;margin:auto}
+.mini-grid button.out{color:#88939d}.mini-grid button.selected{background:var(--navy);color:white}.mini-grid button.today{box-shadow:inset 0 0 0 1px #9c7c42}
+.legend{display:grid;gap:12px}.legend-item{display:flex;align-items:center;gap:9px;font-size:.875rem}.swatch{width:10px;height:10px;border-radius:2px;background:var(--mark);flex:none}
+
+main{min-width:0;display:flex;flex-direction:column;padding:0 22px 18px;overflow:hidden}
+.toolbar{display:flex;align-items:center;gap:18px;padding:22px 0 18px;flex-wrap:wrap}
+.toolbar h1{font-size:23px;font-weight:550;letter-spacing:-.6px;margin:0;order:1;flex:1}
+.group{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.nav{order:0;gap:1px;flex-wrap:nowrap;padding:3px;border:1px solid #ffffffc7;border-radius:8px;background:#ffffff80;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 2px 7px #335d7b06,0 0 0 1px #d6e2eb66}
+.nav #today{order:-1;margin-right:4px;padding:0 16px;background:#ffffffbd;border-color:#d3e0e9;border-radius:5px}.nav #prev,.nav #next{border:0;background:transparent;width:38px;min-width:38px;padding:0;display:grid;place-items:center}.nav #prev:hover,.nav #next:hover{background:#ffffffb3}
+.controls{order:2;gap:10px;flex-wrap:nowrap}.controls select{width:auto;min-width:92px;font-size:14px;background-color:#ffffffa8;border-color:#c9dae7;border-radius:6px;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+#add{background:#2b587b;border-color:#254e6d;color:#fff;padding:0 17px;border-radius:6px;box-shadow:0 1px 0 #ffffff24 inset,0 3px 6px #254e6d12}#add:hover{background:#214868}
+svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6}
+#statusLine{min-height:29px;display:flex;align-items:flex-start;justify-content:space-between;gap:8px;font-size:12px;color:var(--muted)}
+#statusLine button{min-height:24px;padding:0;border:0;background:none;font-size:12px;text-decoration:underline}
+#statusMessage{line-height:1.4}#statusLine.failed{color:#96354b}
+.calendar{border:1px solid #d0dfe9;border-radius:8px;box-shadow:0 3px 14px #28475e04;overflow:auto;min-height:220px;flex:1;background:white;overscroll-behavior:contain;touch-action:pan-y;scrollbar-width:thin;scrollbar-color:#b9c4cd #fff}
+.grid{display:grid;grid-template-columns:56px repeat(var(--columns),minmax(0,1fr));position:relative}
+.head{position:sticky;top:0;z-index:4;background:#fff;border-bottom:1px solid var(--line);text-align:center;padding:12px 2px 10px;min-height:82px;font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.head b{display:block;color:#2c4558;font-size:26px;font-weight:450;margin-top:4px;letter-spacing:-1px}
+.head.today b{background:var(--navy);color:#fff;border-radius:50%;width:38px;height:38px;line-height:38px;margin:1px auto 0}
+.head:first-child{font-size:11px;text-transform:none;letter-spacing:0}
+.ruler,.column{position:relative;height:calc(var(--slots) * var(--step));border-right:1px solid var(--line)}
+.ruler{border-right:0}.ruler span{position:absolute;left:0;right:0;text-align:center;color:var(--muted);font-size:12px;padding-top:3px}
+.column{background:repeating-linear-gradient(to bottom,#e1e6eb 0 1px,transparent 1px var(--step),#f0f3f5 var(--step) calc(var(--step) + 1px),transparent calc(var(--step) + 1px) calc(2 * var(--step)));touch-action:pan-y}.column:last-child{border-right:0}
+.column .slot{position:absolute;inset-inline:0;width:100%;height:var(--step);min-width:0;min-height:0;border:0;border-radius:0;background:transparent;padding:0}
+.column .slot:hover{background:#e6edf44f}.column .slot:focus-visible{outline-offset:-3px;z-index:2}
+.lesson,.preview{position:absolute;z-index:2;border-radius:3px;padding:5px 7px;overflow:hidden;text-align:left;min-height:0;min-width:0;border:0;color:white;line-height:1.2;user-select:none;display:block;align-content:start}
+.lesson{display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch;background:var(--event-color);border-left:3px solid #ffffff40;touch-action:pan-y}.lesson:hover{background:var(--event-color);filter:brightness(1.09)}
+.lesson strong,.lesson small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.lesson strong{font-size:13px;font-weight:600}.lesson small{font-size:12px;font-weight:400;margin-top:3px}
+.resize{position:absolute;bottom:0;left:0;right:0;height:9px;cursor:ns-resize;background:#ffffff20}
+.preview{background:#dfe9f3;color:#1c3a53;border:1px solid #67849e;z-index:3;pointer-events:none;font-size:13px;font-weight:600}
+.now{border-top:1px solid var(--wine);position:absolute;left:0;right:0;z-index:3;pointer-events:none}.now::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--wine);position:absolute;left:-3px;top:-3px}.now span{background:var(--wine);color:white;padding:2px 4px;font-size:11px;position:absolute}
+.days{display:none;grid-template-columns:repeat(7,minmax(0,1fr));margin:0 0 12px;gap:0}.daily .days{display:grid}
+.days button{padding:5px 0;border:0;background:transparent;border-radius:0;min-width:0;font-size:11px;color:var(--muted)}
+.days strong{display:block;font-size:18px;font-weight:500;margin-top:4px;color:var(--navy)}.days button[aria-pressed=true]{box-shadow:inset 0 -2px var(--navy);background:#f4f6f8}.days button[aria-current=date] strong{color:var(--wine)}
+.all-day-cell{padding:4px 3px;border-bottom:1px solid var(--line);border-right:1px solid var(--line);font-size:11px;color:var(--muted);min-width:0}
+.all-day-event{display:block;width:100%;min-width:0;min-height:28px;text-align:left;padding:5px 6px;border:0;background:#f3f5f6;border-left:3px solid var(--mark);font-size:12px;margin-bottom:3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.month-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));min-height:100%;grid-template-rows:36px repeat(6,minmax(100px,1fr))}
+.month-weekday{background:#f9fafb;text-align:center;padding:9px;font-size:12px;color:var(--muted);border-bottom:1px solid var(--line)}
+.month-cell{border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:5px;min-width:0}.month-cell.out{background:#fafbfc}
+.month-date{border:0;padding:0;min-height:32px;min-width:32px;font-size:14px;border-radius:50%;display:block;margin:0 0 5px auto}
+.month-cell.today .month-date{background:var(--navy);color:white}.month-cell .month-event{width:100%;display:block;min-height:30px;min-width:0;text-align:left;border:0;border-left:3px solid var(--mark);background:#f3f5f6;font-size:12px;padding:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-bottom:4px}
+dialog{width:min(520px,calc(100% - 24px));max-height:calc(100dvh - 24px);border:1px solid var(--line);border-radius:12px;padding:24px;color:#223443;background:#f7fbfdf2;backdrop-filter:blur(24px) saturate(115%);-webkit-backdrop-filter:blur(24px) saturate(115%);border-color:#ffffffd9;box-shadow:0 20px 70px #193a5633,0 1px 0 #fff inset}
+dialog[open]{animation:enter .16s ease-out}dialog::backdrop{background:#173b5761;backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}@keyframes enter{from{opacity:0;transform:translateY(6px)}}
+h2{font-family:inherit;font-weight:550;font-size:22px;letter-spacing:-.4px;margin:0;color:var(--navy)}
+.dialog-head,.actions{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}.dialog-head [data-close]{padding:0;border:0;font-size:22px;font-weight:300}
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:22px 0}.wide{grid-column:1/-1}
+label{display:grid;gap:6px;font-size:14px;font-weight:500}
+input,select,textarea{width:100%;min-width:0;min-height:44px;background:#fff;border:1px solid #bbc6ce;border-radius:4px;padding:8px 10px;font-size:16px}
+select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' fill='none' stroke='%23445462'%3E%3Cpath d='m3 5 4 4 4-4'/%3E%3C/svg%3E");background-position:right 10px center;background-repeat:no-repeat;padding-right:30px}
+summary{cursor:pointer;color:var(--muted);font-size:13px;min-height:32px}details[open] summary{margin-bottom:10px}textarea{resize:vertical}.check-label{display:flex;align-items:center;font-weight:400}.check-label input{width:18px;height:18px;min-height:18px;accent-color:var(--navy)}
+.actions{margin-top:20px}.help{font-size:13px;color:var(--muted);line-height:1.6}#details p{overflow-wrap:anywhere;white-space:pre-line;font-size:15px}
+#toast{position:fixed;z-index:10;bottom:18px;left:50%;transform:translateX(-50%);background:#233a4c;color:#fff;border-radius:4px;padding:8px 14px;max-width:calc(100% - 24px);width:max-content;display:flex;align-items:center;gap:12px;font-size:14px;box-shadow:0 3px 16px #18334b22}#toast:empty{display:none}
+.connection-summary{font-size:14px;color:var(--muted);margin:4px 0 18px}.divider{border:0;border-top:1px solid var(--line);margin:22px 0}
+.local-only,.remote-only{display:block}.remote .local-only{display:none}.remote-only{display:none}.remote .remote-only{display:block}
+#sessionBar{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:14px}
+@media(pointer:fine){.lesson{cursor:grab}}@media(pointer:coarse){.resize{display:none}}
+@media(max-width:1050px){.shell{grid-template-columns:184px minmax(0,1fr)}aside{padding-inline:14px}.active-section{margin-left:-14px}.toolbar{gap:8px}.toolbar h1{font-size:21px}.controls{gap:6px}.controls select{min-width:80px}.brand b{font-size:16px}main{padding-inline:16px}}
+@media(max-width:800px){aside{display:none}.shell{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:650px){header{height:78px}.brand{padding:10px 12px;gap:9px}.brand b{font-size:14px;line-height:1.4}.brand small{font-size:11px;letter-spacing:0}.brand img{width:30px;height:42px}.header-actions{gap:0}#connectionBtn{max-width:86px;font-size:12px;padding:0 5px;line-height:1.3}.shell{height:calc(100dvh - 78px)}main{padding:0 10px 10px}.toolbar{padding:18px 0 12px;gap:9px}.toolbar h1{order:-1;flex-basis:100%;font-size:21px}.nav #today{margin-right:5px;padding:0 12px}.nav #prev,.nav #next{min-width:32px;width:32px}.controls{margin-left:auto}.controls select{display:none}#add{padding:0 12px;font-size:13px}.grid{grid-template-columns:46px minmax(0,1fr)}.head{min-height:65px;padding:8px 2px}.head b{font-size:23px}.days{margin-bottom:8px}#statusLine{min-height:28px}dialog{margin:auto 0 0;width:100%;max-width:none;border-radius:12px 12px 0 0;padding:20px 16px}.fields{gap:12px;margin:18px 0}.calendar{min-height:200px}}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){aside{background:#f5f9fc}.nav{background:#edf4f9}.header-actions button{background:#e4f0f8}dialog{background:#f8fbfd}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.login-fields{display:grid;gap:14px}.login-fields .help{margin:0;font-size:12px;line-height:1.5}
+.auth-locked header,.auth-locked .shell{filter:blur(8px);pointer-events:none;user-select:none}
+.auth-locked #connection{margin:auto;width:min(420px,calc(100% - 32px));border-radius:16px;padding:30px;background:#f7fbfdf2;box-shadow:0 24px 90px #1d3e5938}
+.auth-locked #connection::backdrop{background:#173b5738;backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+.auth-locked #connection [data-close]{display:none}
+.auth-locked #connection .dialog-head{margin-bottom:12px}
+.auth-locked #connection h2{font-size:24px;letter-spacing:-.5px}
+.auth-locked #connection .connection-summary{font-size:14px;line-height:1.5;margin:0 0 24px;color:#526a7c}
+.auth-locked #connection .fields{margin:0;gap:16px}
+.auth-locked #connection select,.auth-locked #connection input{min-height:50px;border-radius:7px;background-color:#ffffffd9;font-size:16px}
+.auth-locked #connection input::placeholder{color:#637484;opacity:1}
+.auth-locked #connection .actions{display:block;margin-top:18px}
+.auth-locked #loginSubmit{width:100%;min-height:48px;border-radius:7px}
+.auth-locked #loginForm details{order:3;margin-top:0}
+.auth-locked #loginForm details:not([open]){display:none}
+@media(max-width:650px){.auth-locked #connection{padding:26px 22px}.auth-locked #connection h2{font-size:22px}}
+.workspace-nav{display:grid;gap:5px}.workspace-nav button{text-align:left;border:0;background:transparent;padding:11px 12px;border-radius:7px;color:#536c7d;font-size:15px;min-height:46px}.workspace-nav button[aria-current=page]{background:#e3edf5;color:var(--navy);box-shadow:inset 3px 0 var(--wine);font-weight:650}.workspace-mobile-nav{display:none}.shell>main{grid-column:2;grid-row:1}.shell>aside{grid-column:1;grid-row:1}#workspace{overflow:auto;overscroll-behavior:contain;padding:30px clamp(20px,4vw,64px) 40px;gap:0}#workspace>section{width:100%;max-width:1050px}#workspace h1{font-size:29px;font-weight:550;letter-spacing:-.7px;margin:0;color:var(--navy)}.workspace-kicker{font-size:12px;letter-spacing:.09em;text-transform:uppercase;color:#6a7c88;margin:0 0 7px}.workspace-heading{display:flex;align-items:center;justify-content:space-between;gap:16px;max-width:1050px}.workspace-status{font-size:14px;line-height:1.5;min-height:22px;margin:15px 0;color:#607584}.workspace-status.failed{color:#96354b}.workspace-intro{font-size:16px;line-height:1.65;color:#607584;margin:0 0 22px}.shortcut-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.shortcut{padding:27px 25px;text-align:left;background:#ffffffc9;border:1px solid #d5e2eb;border-radius:12px;box-shadow:0 3px 12px #244d7004;min-height:138px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:11px;backdrop-filter:blur(14px)}.shortcut:hover{background:#fff;border-color:#9cb8cb}.shortcut strong{font-size:21px;font-weight:550;letter-spacing:-.3px;color:var(--navy)}.shortcut span{font-size:14px;line-height:1.55;font-weight:400;color:#637a8c}.shortcut-danger{border-color:#e6d4db;background:#fff9fac7}.shortcut-danger strong{color:var(--wine)}.workspace-actions{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin:0 0 20px}.workspace-actions .workspace-intro{margin:0}.workspace-card{background:#ffffffd9;border:1px solid #d5e2eb;border-radius:12px;padding:25px;margin-bottom:22px}.workspace-card h2{font-size:21px}.workspace-card>p{line-height:1.7;font-size:15px}.workspace-note{font-size:14px;line-height:1.65;color:#637887}.workspace-filters{display:flex;align-items:flex-end;gap:12px;flex-wrap:wrap;margin:20px 0}.workspace-filters label{min-width:140px;flex:0 1 160px}.workspace-filters .filter-search{flex:1 1 240px}.workspace-filters button{flex-shrink:0}.workspace-filters input[type=color]{min-width:68px;padding:6px;height:44px}.workspace-filters label:has(input[type=color]){flex:0 0 80px;min-width:80px}.selection-bar{display:flex;align-items:center;gap:18px;flex-wrap:wrap;padding:15px 0;border-block:1px solid var(--line);margin-bottom:8px;font-size:14px}.selection-bar>span{margin-left:auto;color:#637887}.inline-check{display:flex;align-items:center;gap:9px;min-height:44px;font-size:14px;font-weight:400}.inline-check input{width:18px;min-width:18px;height:18px;min-height:18px;accent-color:var(--navy);margin:0}.student-list{display:grid;gap:10px;margin-top:17px}.student-row{display:flex;align-items:center;gap:13px;padding:15px 17px;border:1px solid #dbe5ec;background:#ffffffda;border-radius:9px;min-width:0}.student-row .student-main{flex:1;min-width:0}.student-row strong{font-size:16px;font-weight:600;display:block;overflow-wrap:anywhere}.student-meta{font-size:13px;line-height:1.6;color:#647a8b;margin-top:5px;overflow-wrap:anywhere}.student-row .student-actions{display:flex;gap:6px;flex-wrap:wrap}.student-row .inline-check{min-width:26px}.empty-state{padding:35px 22px;border:1px dashed #c7d7e2;border-radius:10px;background:#ffffff77;color:#667e8f;text-align:center;line-height:1.7;font-size:15px;margin:15px 0}.workspace-form{display:grid;gap:16px;max-width:430px;margin-top:22px}.workspace-form>button{justify-self:start;min-width:150px}.profile-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 24px;margin:24px 0}.profile-grid>div{min-width:0}.profile-grid dt{color:#6b7e8a;font-size:13px;margin-bottom:7px}.profile-grid dd{font-size:16px;margin:0;overflow-wrap:anywhere;white-space:pre-wrap}.student-password{display:flex;align-items:center;justify-content:space-between;gap:12px;background:#eef4f8;border-radius:8px;padding:12px 14px;font-size:15px}.student-password>span{font-family:ui-monospace,monospace}.attendance-filters{padding:20px;background:#ffffffc9;border:1px solid #d5e2eb;border-radius:10px;margin-bottom:25px}.previous-calls{display:flex;gap:9px;flex-wrap:wrap;margin:0 0 25px;padding:18px;background:#e8f0f7;border-radius:8px}.attendance-list{display:grid;gap:10px;margin:14px 0}.attendance-row{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 18px;border:1px solid #dbe5ec;border-radius:9px;background:#ffffffda}.attendance-row strong{font-weight:550;font-size:16px;overflow-wrap:anywhere}.attendance-options{display:flex;gap:6px;flex-shrink:0}.attendance-options button{font-size:14px;min-width:93px}.attendance-options button[aria-pressed=true][data-situation=presente]{background:#e7f2eb;border-color:#618975;color:#285642}.attendance-options button[aria-pressed=true][data-situation=ausente]{background:#f8eaf0;border-color:#af6c80;color:#87364f}.workspace-save{display:flex;align-items:center;justify-content:space-between;gap:18px;border-top:1px solid var(--line);padding-top:20px;margin:20px 0}.attendance-totals{display:flex;gap:14px;margin:22px 0}.attendance-total{padding:15px 20px;background:#edf4f9;border-radius:9px;min-width:130px;font-size:14px;color:#536c7e}.attendance-total b{display:block;font-size:26px;font-weight:550;color:var(--navy);margin-top:7px}.history-list{display:grid;gap:0}.history-row{display:flex;align-items:center;justify-content:space-between;gap:15px;border-bottom:1px solid #e3eaf0;padding:14px 2px;font-size:15px}.history-row span{font-size:14px;border-radius:20px;padding:5px 12px;background:#eaf2ed;color:#365e46}.history-row .absent{background:#f7edf0;color:#873e54}.type-list{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0}.type-pill{display:flex;align-items:center;gap:8px;background:#f1f6f9;border:1px solid #dce6ec;border-radius:7px;font-size:14px;padding:9px 12px}.type-pill i{width:11px;height:11px;flex-shrink:0;border-radius:3px}.erase-card{border-color:#d7b8c3;background:#fffafbeb}.erase-card h2{color:var(--wine)}.erase-card button.danger,#confirmErase,#confirmRemoveStudents{background:#8b3e55;border-color:#8b3e55;color:white}.erase-card button.danger:hover,#confirmErase:hover,#confirmRemoveStudents:hover{background:#733247}.workspace-mobile-nav button{white-space:nowrap}#historyDialog{max-width:620px;width:min(620px,calc(100% - 24px))}.session-link{color:var(--navy);font-size:14px}.student-readonly-note{font-size:14px;color:var(--muted);line-height:1.6}
+@media(min-width:1350px){.shortcut-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:800px){.shell{grid-template-rows:58px minmax(0,1fr)}.shell>main{grid-column:1;grid-row:2}.workspace-mobile-nav{grid-column:1;grid-row:1;display:flex;align-items:center;gap:4px;padding:5px 10px;background:#eef5fac9;border-bottom:1px solid #d6e3ec;overflow:auto;scrollbar-width:none}.workspace-mobile-nav button{border:0;background:transparent;border-radius:6px;min-height:44px;padding:0 13px;font-size:14px;font-weight:500;color:#61788b}.workspace-mobile-nav button[aria-current=page]{background:#dceaf4;color:var(--navy);font-weight:650}#workspace{padding:24px 18px 35px}#workspace h1{font-size:26px}.shortcut-grid{gap:13px}.shortcut{padding:22px;min-height:132px}.profile-grid{gap:18px}.workspace-card{padding:22px}.student-row{flex-wrap:wrap}.student-actions{margin-left:39px}.workspace-filters label{flex:1 1 140px}.workspace-filters .filter-search{flex-basis:100%}}
+@media(max-width:480px){.shortcut-grid{grid-template-columns:1fr}.shortcut{min-height:110px;padding:22px}.shortcut strong{font-size:20px}.shortcut span{font-size:14px}.workspace-heading{align-items:flex-start}#workspace{padding:22px 14px 30px}.workspace-actions>.primary{width:100%}.workspace-filters{gap:10px}.workspace-filters button{flex:1 1 100%}.selection-bar{gap:8px 12px}.selection-bar>span{font-size:12px}.selection-bar>button{width:100%}.student-row{padding:14px 12px}.student-row .student-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:calc(100% - 39px)}.student-actions button{font-size:13px;padding:0 9px}.profile-grid{grid-template-columns:1fr}.attendance-row{display:block;padding:16px 14px}.attendance-options{margin-top:13px}.attendance-options button{flex:1;min-height:46px}.attendance-totals{gap:10px}.attendance-total{min-width:0;flex:1;padding:15px}.workspace-card{padding:21px 17px}.workspace-form>button{width:100%;justify-self:stretch}.workspace-save{flex-direction:column;align-items:stretch}.workspace-save .workspace-note{margin:0}.workspace-mobile-nav button{padding-inline:11px}.header-actions #connectionBtn{font-size:13px}.previous-calls button{flex:1 1 120px}}
+
+.role-choice{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.role-choice button{min-height:80px;font-size:1.05rem;font-weight:600;line-height:1.3;border:2px solid #b9cddb;border-radius:10px;background:#fff;color:var(--navy);padding:8px 10px}
+.role-choice button:hover{background:#eef5fa}
+.role-choice button[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+.legend-inline{display:none;flex-wrap:wrap;gap:6px 16px;margin:0 0 10px;font-size:.8125rem}
+.legend-inline .legend-item{font-size:.8125rem;gap:6px}
+.month-cell .month-event{background:color-mix(in srgb,var(--mark) 14%,#fff)}
+@media(max-width:800px){.legend-inline{display:flex}}
+@media(max-width:650px){
+.controls select{display:block;min-width:76px;padding-left:8px;font-size:14px}
+.controls{gap:6px}
+.month-grid{grid-template-rows:30px repeat(6,minmax(64px,1fr))}
+.month-weekday{padding:6px 0;font-size:11px}
+.month-cell{padding:2px}
+.month-date{min-height:28px;min-width:28px;font-size:12px;margin-bottom:2px}
+.month-cell .month-event{min-height:20px;padding:2px 3px;font-size:10px;margin-bottom:2px}
+}
+
+.attendance-row{border-left:6px solid #e0b64c}.attendance-row.presente{border-left-color:#4f8f6b;background:#f1f9f4}.attendance-row.ausente{border-left-color:#af4f68;background:#fdf3f6}
+.attendance-row strong{font-size:17px}.attendance-options button{min-height:48px;font-weight:600}
+#attendanceCount{font-weight:600;color:var(--navy);font-size:15px}
+.workspace-save{position:sticky;bottom:0;z-index:4;background:#f3f7fa;padding:14px 0;box-shadow:0 -8px 12px -8px #244d7022}
+.role-choice button small{display:block;font-weight:400;font-size:.78rem;opacity:.8;margin-top:5px}
+.auth-locked #connection .inline-check input{min-height:18px;width:18px;height:18px}
+.shortcut:hover{transform:translateY(-1px)}.student-row:hover{border-color:#9cb8cb}
+.nav-danger{color:#8b3e55!important}.workspace-nav .nav-danger{margin-top:10px;border-top:1px solid #e6d4db;border-radius:0 0 7px 7px}
+.how-to{background:#fff;border:1px solid #d5e2eb;border-radius:10px;padding:16px 20px;color:#3d5567}.how-to ol{margin:8px 0;padding-left:22px;line-height:1.7}.how-to span{font-size:14px;color:#607584}
+
+.attendance-banner{margin:0 0 14px;padding:14px 16px;border-radius:10px;font-size:16px;font-weight:600;line-height:1.4;border:1px solid transparent}.attendance-banner:empty{display:none}
+.attendance-banner.warn{background:#fff4d6;border-color:#e3b64a;color:#6b4b06}.attendance-banner.info{background:#e3f0fb;border-color:#8fb8dc;color:#17476e}.attendance-banner.ok{background:#e4f4ea;border-color:#86bb9a;color:#1f5a3a}
+#attendanceError{margin:0 0 14px;padding:14px 16px;background:#fdecef;border:1px solid #d98a9c;border-radius:10px;font-weight:600;color:#8a2b45}
+.calls-label{margin:0 0 8px;font-size:14px;color:#607584;font-weight:600}.call-chip.active{background:var(--navy);border-color:var(--navy);color:#fff}
+.attendance-row.pending{background:#fffaf0}.attendance-options button{min-width:110px;font-size:15px}
+.attendance-options button[aria-pressed=true][data-situation=presente]::before{content:"✓ "}.attendance-options button[aria-pressed=true][data-situation=ausente]::before{content:"✕ "}
+#saveAttendance{min-height:52px;font-size:1rem;padding:0 26px}
+</style>
+
+<header><div class="brand"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABDCAMAAAAbI/NCAAAAwFBMVEWem5iXZSpbVV+kZmLX0KTGpVWrllwdK17Tniq0xqnm49g4R3GpusRZbY5vjaXHt6S1ijJ+Hx1xVjeGNyAACj5GPUnmxzLhzGQ6UoW2f4Cn4Peh0eH7+vmd0+YZKGGj0d2rydKaydfR1taCFxno6egWJlyd0N6NJRLy59G3tIS0trZ4BQcKGVQnNmmnqKnDs3TIyMh+Ehq5sniVusba4uWKNxrS2+G0qW+Qpq5teJJVaIuNSRmZzeLHlC0yNVO7p1jjFKERAAAAQHRSTlP/////////////////////////////////////////////////////////////////////////////////////73leyQAABIlJREFUeNqll4lisjgQgBOKgFe17X/sbhJI0iCIgPzFA+/3f6udCLrbKi3aUUEg82VmMgkTxBgjH2RERu+FXUh5XzdG5KpUTcSICVbDqHquAZxECPKFfA4Q6IC+AfBI4TgW+5YFBwcB5z6A5xGPve0EALy7LWDWTtwbA1agrdhaTs62AombAR5BjrM8LFvO4bA8OJa4GcCQs2u1Wo4Dh90dAEK2CAntAhzzO1w4BWK6y+9OpGoY81uH0fu/bKdO/u5OA8D7+fY2zC/m36cAj7XfxmP91TJe7naH6i/cg18DwHIe1It1GY5LwOvTn7O8ajlfPU2aAMYPk9eTBHMtwelygqfsaxfG4ZkQzDcY482JMHkIzW0TAK0IAcYtE5kYB5U+pc0soBVhvmlRZEggnPQbA0rCCx4gZDwgvAkq/eaAI6EEION581Tp3wDQhGBjDSJAbOYn/VsAQAhe8INhGHj+ctK/CUD/nry+zDebzfzprN8YoGYzRSmaBME8ePrzn35TQMcEORJe/1TxV1J2VHMLNEB3CIRSX1KlZNYcsJjNFrQkVP1D71KGtPUlgJeAPJ+VTg8segSENFShAsBXs5FogJpxrlRpAjqelPn7t1kFcVQP8IjobwGwWHBe+rCK474mheavX2aoAY/iw5LwzgKRdAkAJAeR4IkRu3acZDQMIaphCDEg6ySvtYCRdbzWAD1gkAi9xHd9/S20Ex2dYFPyGHc/iYER+/k5E1EMyt1V4rrx6pxIIomTehdYz3j8pwKodey6ro9McMONjXJUwYW8W9RbICTl1VyQXa3v+oZh63Oc9EoLtpxKUQ/glPIjIAXfjwA/cf3yz3E8p7pFPYBxqrIlAB6P3YOanSSJXbLitaKdpaRh9Blgpviyo/qVvuuv1vZ6VQLcuLugAJCcfZIHaySXUXLWT/JV8lgkFcF306WM1qI2iLwPDq/Gz7Z9BqzWf/VXJ4Dt7lvIdpO+uAoYQY4kSey3hzpkFWFvWUaF0/ew2Y0T98cjEdcsYLwf/7ALMsX7kwXu/gEbFQwu8ZT0kjg2eoxcB9BoJaA+GO/ws7Hfa0W/W+r79t54Hk7hoVil1BN1AL1yccF4ewq12RBD7xrw8xkPrVZrwJngemWhnNUEUdEsk0ryrS5FPK/dnmLb3uNWu809XbmAuoxQpnjdbIQGGUozKcWoqnXa1s+DV5Y2unsZpQOwcVSbSILzTKZpR/txrLeYNeRMl1bwaEElwHn5qHZJE0JbESlYUYSAnpc4JyMhBORoFkUdfrmDuajSoG0nlSjKpOdxbmHkeVIqlUmUSi6aFJpMeEpFaQqIQajgfSDDCC4z+dH42krVywuuQggYYOADQYGD5EXEm5W6TMi0KLi3OPa+gKEDbV4U0VUPrsSgN4NoLyTPIXQcWRDNnOsMSKNO1CQGIw7GH1dFNZPSNOWsesdEwGnogs6oUimLelkJAy8Ia17ua+vB9ZnMIvAm4z1Ru4Wt2y/AvNNKyCL6zO7esYytb+2dofi/8kK/DfB2L2Ck6wBPb/9vApw2RbyUEfla/gVc4uW93bqJGAAAAABJRU5ErkJggg==" alt=""><div><b>Nossa Senhora das Graças</b><small>Capelania Militar · Catequese</small></div><div class="header-actions"><button id="connectionBtn">Conectar</button><button id="settingsBtn" aria-label="Configurações"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 7h16M4 17h16"/><circle cx="9" cy="7" r="3" fill="white"/><circle cx="15" cy="17" r="3" fill="white"/></svg></button></div></div></header>
+<div class="shell"><nav class="workspace-mobile-nav" id="mobileWorkspaceNav" hidden aria-label="Áreas da catequese"><button data-page="home">Início</button><button data-page="calendar">Calendário</button><button data-page="students">Alunos</button><button data-page="attendance">Frequência</button><button data-page="student">Meu painel</button><button data-page="config">Configurações</button><button data-page="erase" class="nav-danger">Deletar tudo</button></nav><aside aria-label="Navegação do calendário"><div><p class="section-name">Catequese</p><nav class="workspace-nav" aria-label="Áreas da catequese"><button data-page="home">Início</button><button data-page="calendar">Calendário</button><button data-page="students">Alunos</button><button data-page="attendance">Frequência</button><button data-page="student">Meu painel</button><button data-page="config">Configurações</button><button data-page="erase" class="nav-danger">Deletar tudo</button></nav></div><section aria-label="Escolher uma data"><div class="mini-title"><span id="miniTitle"></span><div><button id="miniPrev" aria-label="Mês anterior no seletor">‹</button><button id="miniNext" aria-label="Próximo mês no seletor">›</button></div></div><div class="mini-grid" id="miniGrid"></div></section><section><p class="section-name">Tipos de evento</p><div class="legend" id="legend"></div></section></aside><main id="main">
+<div class="toolbar">
+<h1 id="period" aria-live="polite"></h1>
+<div class="group nav"><button id="prev" aria-label="Anterior"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m14 6-6 6 6 6"/></svg></button><button id="next" aria-label="Próximo"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m10 6 6 6-6 6"/></svg></button><button id="today">Hoje</button></div>
+<div class="group controls"><select id="viewSelect" aria-label="Visualização"><option value="day">Dia</option><option value="week">Semana</option><option value="month">Mês</option></select><button class="primary" id="add">Marcar evento</button></div>
+</div>
+<div id="statusLine" role="status" aria-live="polite"><span id="statusMessage"></span><button id="refresh" hidden>Atualizar</button></div><nav id="days" class="days" aria-label="Dias próximos"></nav>
+<div id="legendInline" class="legend-inline" aria-label="Tipos de evento"></div><div id="calendar" class="calendar" aria-label="Grade de horários"><div id="grid" class="grid"></div></div>
+</main><main id="workspace" hidden aria-labelledby="workspaceTitle">
+  <div class="workspace-heading"><div><p class="workspace-kicker">Catequese</p><h1 id="workspaceTitle" tabindex="-1">Início</h1></div><button id="workspaceReload" hidden>Atualizar</button></div>
+  <p id="workspaceStatus" class="workspace-status" role="status" aria-live="polite"></p>
+  <section data-workspace="home" hidden>
+    <p class="workspace-intro">O que você precisa fazer?</p>
+    <div class="shortcut-grid">
+      <button data-page="students" class="shortcut"><strong>Alunos</strong><span>Cadastrar, consultar e gerenciar os alunos.</span></button>
+      <button data-page="calendar" class="shortcut"><strong>Calendário</strong><span>Organizar aulas e eventos.</span></button>
+      <button data-page="attendance" class="shortcut"><strong>Frequência</strong><span>Fazer a chamada e corrigir registros.</span></button>
+      <button data-page="config" class="shortcut"><strong>Configurações</strong><span>Alterar a senha e adicionar tipos de evento.</span></button>
+      <button data-page="erase" class="shortcut shortcut-danger"><strong>Deletar tudo</strong><span>Apagar os dados da catequese com confirmação.</span></button>
+    </div>
+  </section>
+  <section data-workspace="students" hidden>
+    <div class="workspace-actions"><p class="workspace-intro">Cadastros e dados de acesso dos alunos.</p><button id="newStudent" class="primary">Cadastrar aluno</button></div>
+    <form id="studentFilters" class="workspace-filters"><label class="filter-search">Pesquisar por nome ou telefone<input id="studentSearch" type="search" placeholder="Nome ou telefone" maxlength="150"></label><label>Mês de entrada<select id="studentMonth"><option value="">Todos os meses</option></select></label><label>Ano de entrada<input id="studentYear" type="number" min="1900" max="2200" placeholder="Todos" inputmode="numeric"></label><button type="submit">Pesquisar</button></form>
+    <div class="selection-bar"><label class="inline-check"><input id="selectStudents" type="checkbox">Selecionar os resultados</label><span id="selectionCount">Nenhum selecionado</span><button id="deleteStudents" class="danger" disabled>Remover selecionados</button></div>
+    <div id="studentList" class="student-list"></div>
+    <p id="studentListNote" class="workspace-note"></p>
+  </section>
+  <section data-workspace="attendance" hidden>
+    <div class="workspace-intro how-to"><b>Como fazer a chamada</b><ol><li>Escolha a data da aula. A lista de alunos abre sozinha.</li><li>Marque <em>Presente</em> ou <em>Ausente</em> para cada aluno. Dica: use “Todos presentes” e troque só quem faltou.</li><li>Clique em <em>Salvar chamada</em>.</li></ol><span>Para corrigir uma chamada antiga, abra a mesma data e salve de novo.</span></div>
+    <form id="attendanceDateForm" class="workspace-filters attendance-filters"><label>Data da chamada<input type="date" id="attendanceDate" required></label><button class="primary" hidden>Abrir esta data</button><button type="button" id="showPreviousCalls" hidden>Ver chamadas já feitas</button></form>
+    <p class="calls-label">Chamadas já feitas. Toque numa data para ver ou corrigir.</p><div id="previousCalls" class="previous-calls" hidden></div>
+    <div id="attendancePanel" hidden><div class="workspace-actions"><h2 id="attendanceHeading">Chamada</h2><div class="group"><button id="allPresent">Todos presentes</button><button id="allAbsent">Todos ausentes</button></div></div><p class="attendance-banner" id="attendanceCount" role="status"></p><p id="attendanceError" class="error" role="alert"></p><div id="attendanceList" class="attendance-list"></div><div class="workspace-save"><p class="workspace-note">Quando terminar, clique em Salvar chamada.</p><div class="group"><button id="discardAttendance" disabled>Descartar alterações</button><button id="saveAttendance" class="primary">Salvar chamada</button></div></div></div>
+  </section>
+  <section data-workspace="student" hidden>
+    <p class="workspace-intro">Consulte seus dados e registros de frequência. Para corrigir informações, fale com o catequista.</p>
+    <div class="workspace-card"><h2>Meus dados</h2><dl id="myProfile" class="profile-grid"></dl><p id="myProfileNote" class="workspace-note"></p></div>
+    <div class="workspace-card"><h2>Minha frequência</h2><div id="myTotals" class="attendance-totals"></div><div id="myHistory" class="history-list"></div></div>
+  </section>
+  <section data-workspace="config" hidden>
+    <div class="workspace-card"><h2>Senha administrativa</h2><p class="workspace-note">A senha é compartilhada entre os catequistas. Depois da alteração, entre novamente com a nova senha.</p><form id="adminPasswordForm" class="workspace-form"><label>Nova senha administrativa<input id="newAdminPassword" type="password" required autocomplete="new-password" maxlength="128"></label><label class="inline-check"><input id="showAdminPassword" type="checkbox">Mostrar nova senha</label><button class="primary">Salvar nova senha</button><p id="passwordError" class="error" role="alert"></p></form></div>
+    <div class="workspace-card"><h2>Tipos de evento</h2><p class="workspace-note">Os tipos aparecem nas opções do calendário.</p><div id="typeList" class="type-list"></div><form id="eventTypeForm" class="workspace-filters"><label class="filter-search">Nome do novo tipo<input id="newTypeName" required maxlength="80" placeholder="Ex.: Celebração"></label><label>Cor<input id="newTypeColor" type="color" value="#244d70" required></label><button class="primary">Adicionar tipo</button></form><p id="typeError" class="error" role="alert"></p></div>
+  </section>
+  <section data-workspace="erase" hidden>
+    <div class="workspace-card erase-card"><h2>Deletar todos os dados?</h2><p>Esta operação apaga os alunos, as frequências, as aulas, os eventos e os demais registros da catequese. O histórico de frequência também será apagado.</p><p>A conta administrativa e sua senha serão mantidas. Esta operação não pode ser desfeita.</p><form id="eraseForm" class="workspace-form"><label>Digite DELETAR para continuar<input id="eraseWord" autocomplete="off" autocapitalize="characters" spellcheck="false" required pattern="DELETAR" placeholder="DELETAR"></label><button class="danger" id="prepareErase" disabled>Continuar para confirmação</button></form></div>
+  </section>
+</main>
+<dialog id="studentDialog" aria-labelledby="studentDialogTitle"><form id="studentForm"><div class="dialog-head"><h2 id="studentDialogTitle">Cadastrar aluno</h2><button type="button" data-close aria-label="Fechar cadastro de aluno">×</button></div><div class="fields"><label class="wide">Nome completo<input name="nome" required maxlength="150" autocomplete="name"></label><label class="wide">Telefone com DDD<input name="telefone" type="tel" inputmode="tel" autocomplete="tel" required maxlength="20"></label><label class="wide">Senha numérica<input name="senha" type="password" inputmode="numeric" pattern="[0-9]+" required maxlength="64" autocomplete="new-password"></label><label class="wide inline-check"><input id="showStudentPassword" type="checkbox">Mostrar senha</label></div><p id="studentCreated" class="workspace-note"></p><p id="studentFormError" class="error" role="alert"></p><div class="actions"><button type="button" data-close>Cancelar</button><button class="primary">Salvar aluno</button></div></form></dialog>
+<dialog id="studentDetail" aria-labelledby="studentDetailTitle"><div class="dialog-head"><h2 id="studentDetailTitle">Dados do aluno</h2><button data-close aria-label="Fechar dados do aluno">×</button></div><dl id="studentProfile" class="profile-grid"></dl><div class="student-password"><span id="studentPasswordValue">Senha oculta</span><button id="revealStudentPassword">Mostrar senha</button></div><div class="actions"><button id="studentHistoryButton">Ver frequência</button><button id="studentEditButton" class="primary">Editar aluno</button></div></dialog>
+<dialog id="historyDialog" aria-labelledby="historyTitle"><div class="dialog-head"><h2 id="historyTitle">Histórico de frequência</h2><button data-close aria-label="Fechar histórico">×</button></div><p id="historyStatus" role="status"></p><div id="historyTotals" class="attendance-totals"></div><div id="historyRecords" class="history-list"></div></dialog>
+<dialog id="removeStudentsDialog" aria-labelledby="removeStudentsTitle"><div class="dialog-head"><h2 id="removeStudentsTitle">Remover alunos?</h2><button data-close aria-label="Fechar confirmação">×</button></div><p id="removeStudentsText"></p><p>O histórico de frequência do aluno será mantido.</p><p id="removeStudentsError" class="error" role="alert"></p><div class="actions"><button data-close>Cancelar</button><button id="confirmRemoveStudents" class="danger">Confirmar remoção</button></div></dialog>
+<dialog id="eraseDialog" aria-labelledby="eraseTitle"><div class="dialog-head"><h2 id="eraseTitle">Confirmação final</h2><button data-close aria-label="Cancelar exclusão geral">×</button></div><p>Todos os dados da catequese serão apagados definitivamente. A senha administrativa será mantida.</p><p id="eraseError" class="error" role="alert"></p><div class="actions"><button data-close>Cancelar</button><button id="confirmErase" class="danger">Sim, apagar todos os dados</button></div></dialog>
+</div>
+<dialog id="editor" aria-labelledby="editorTitle">
+<form id="form">
+<div class="dialog-head"><h2 id="editorTitle">Nova aula</h2><button type="button" data-close aria-label="Fechar">×</button></div>
+<div class="fields">
+<label class="wide">Disciplina, tema ou nome do evento<input name="title" required maxlength="150" autofocus></label>
+<label>Data<input type="date" name="date" required></label><label>Tipo<select name="type" id="eventType"></select></label><label class="wide check-label"><input type="checkbox" id="allDay">Dia inteiro</label>
+<label class="timed-field">Duração rápida<select id="duration"><option value="">Personalizada</option><option value="30">30 minutos</option><option value="60">1 hora</option><option value="90">1h30</option><option value="120">2 horas</option></select></label>
+<label class="timed-field">Início<input name="startTime" type="time" required></label>
+<label class="timed-field">Fim<input name="endTime" type="time" required></label>
+<label class="wide">Catequista responsável (opcional)<input name="teacher"></label>
+<label class="local-field">Turma<input name="group"></label>
+<label class="local-field">Local<input name="location"></label>
+<label class="local-field">Cor do evento<select name="color"><option value="navy">Azul-marinho</option><option value="wine">Vinho</option><option value="gold">Dourado escuro</option><option value="blue">Azul médio</option><option value="green">Verde profundo</option></select></label>
+<label class="wide">Observações<textarea name="notes" rows="2"></textarea></label>
+</div>
+<p id="error" class="error" role="alert"></p>
+<div class="actions"><button type="button" data-close>Cancelar</button><button class="primary">Salvar evento</button></div>
+</form>
+</dialog>
+<dialog id="detail" aria-labelledby="detailTitle"><div class="dialog-head"><h2 id="detailTitle"></h2><button data-close aria-label="Fechar">×</button></div><div id="details"></div><div class="actions"><button id="remove" class="danger">Excluir</button><button id="edit" class="primary">Editar</button></div></dialog>
+<dialog id="settings" aria-labelledby="settingsTitle"><div class="dialog-head"><h2 id="settingsTitle">Configurações</h2><button data-close aria-label="Fechar">×</button></div>
+
+<div class="group local-only"><button id="export">Exportar backup</button><button id="import">Importar backup</button><input id="file" type="file" accept=".json,application/json" hidden></div>
+<p id="backupError" class="error" role="alert"></p>
+<hr class="divider"><button id="openConnection">Conexão com a agenda</button><p class="help">Clique em um horário ou arraste na grade para marcar uma aula. Pelo teclado, use Tab e Enter. No celular, deslize lateralmente para trocar de dia.</p></dialog>
+<dialog id="restore" aria-labelledby="restoreTitle"><h2 id="restoreTitle">Importar backup</h2><p id="restoreText"></p><div class="actions"><button data-close>Cancelar</button><button class="primary" id="confirmImport">Substituir agenda</button></div></dialog>
+
+<dialog id="connection" aria-labelledby="connectionTitle">
+<div class="dialog-head"><h2 id="connectionTitle">Acesso à catequese</h2><button data-close aria-label="Fechar">×</button></div>
+<p class="connection-summary">Escolha como você vai entrar.</p>
+<form id="loginForm"><div class="fields">
+<div class="wide role-choice" role="group" aria-label="Perfil de acesso"><button type="button" data-role="admin" aria-pressed="false"><span>Sou catequista</span><small>Alunos, aulas e chamada</small></button><button type="button" data-role="aluno" aria-pressed="false"><span>Sou aluno</span><small>Calendário e minhas faltas</small></button></div><input type="hidden" id="loginRole" value="">
+<div id="loginFields" class="wide login-fields" hidden><label id="loginUserField"><span class="sr-only">Telefone cadastrado</span><input id="loginUser" type="tel" placeholder="Telefone com DDD" autocomplete="username"></label><label><span class="sr-only">Senha</span><input id="loginPassword" type="password" required placeholder="Senha" autocomplete="current-password"></label><label class="inline-check"><input type="checkbox" id="showLoginPassword">Mostrar senha</label><p id="userHint" class="help"></p></div>
+<input id="apiUrl" type="hidden"></div><p id="loginError" class="error" role="alert"></p><div class="actions"><button type="button" data-close>Cancelar</button><button id="loginSubmit" type="submit" class="primary" hidden>Entrar</button></div></form>
+<div id="connectedPanel" hidden><p id="sessionBar"><span id="sessionLabel"></span><button id="logout">Sair</button></p><p class="help">Você está conectado à catequese da Capelania.</p></div>
+<div id="localAccess"><hr class="divider"><button id="useLocal">Agenda local</button></div>
+</dialog>
+<dialog id="deleteDialog" aria-labelledby="deleteTitle"><h2 id="deleteTitle">Excluir evento?</h2><p>O evento será removido da agenda compartilhada.</p><p id="deleteError" class="error" role="alert"></p><div class="actions"><button data-close>Cancelar</button><button id="confirmDelete" class="primary">Excluir evento</button></div></dialog>
+<div id="toast"
+ role="status" aria-live="polite"></div>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const maskTel=v=>{const d=String(v||'').replace(/\D/g,'').slice(0,11);if(!d)return'';if(d.length<=2)return'('+d;if(d.length<=6)return'('+d.slice(0,2)+') '+d.slice(2);if(d.length<=10)return'('+d.slice(0,2)+') '+d.slice(2,6)+'-'+d.slice(6);return'('+d.slice(0,2)+') '+d.slice(2,7)+'-'+d.slice(7)};
+// Envio de formulários sem depender do navegador (alguns ambientes de pré-visualização o bloqueiam)
+document.addEventListener('click',e=>{
+  const b=e.target.closest?.('button');
+  if(!b||b.type!=='submit'||!b.form||b.disabled)return;
+  e.preventDefault();
+  const f=b.form;
+  if(!f.checkValidity()){f.reportValidity();return}
+  f.dispatchEvent(new SubmitEvent('submit',{bubbles:true,cancelable:true,submitter:b}));
+});
+const key = 'capelania-agenda-v2';
+const phone = matchMedia('(max-width:650px)');
+const colors = {navy:'#234668',wine:'#78364d',gold:'#73551b',blue:'#215b7c',green:'#305c52'};
+const pad = n => String(n).padStart(2,'0');
+const iso = d => [d.getFullYear(),pad(d.getMonth()+1),pad(d.getDate())].join('-');
+const date = s => new Date(s+'T12:00:00');
+const shift = (s,n) => {const d=date(s);d.setDate(d.getDate()+n);return iso(d)};
+const format = (s,options) => date(s).toLocaleDateString('pt-BR',options);
+const full = s => format(s,{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+const cap = s => s.charAt(0).toUpperCase()+s.slice(1);
+const minutes = s => Number(s.slice(0,2))*60+Number(s.slice(3));
+const time = n => pad(Math.floor(n/60))+':'+pad(n%60);
+const today = () => iso(new Date());
+const stamp = () => new Date().toISOString();
+const uid = () => globalThis.crypto?.randomUUID?.() || Date.now().toString(36)+Math.random().toString(36).slice(2);
+const timeOK = s => typeof s==='string' && /^(?:[01]\d|2[0-3]):[0-5]\d$/.test(s);
+const dateOK = s => typeof s==='string' && /^\d{4}-\d{2}-\d{2}$/.test(s) && iso(date(s))===s;
+const optional = ['teacher','group','location','notes'];
+const prefs = {weekStart:1,view:null,color:'navy'};
+function normalize(rows,legacy=false){
+  if(!Array.isArray(rows)) throw Error();
+  const ids=new Set();
+  return rows.map(c=>{
+    if(!c || typeof c.id!=='string' || !c.id || ids.has(c.id) || !dateOK(c.date) ||
+      (!c.allDay && (!timeOK(c.startTime) || !timeOK(c.endTime) || c.endTime<=c.startTime)) ||
+      typeof c.title!=='string' || !c.title.trim() || optional.some(k=>c[k]!==undefined && typeof c[k]!=='string') ||
+      (!legacy && (!Object.hasOwn(colors,c.color) || ![c.createdAt,c.updatedAt].every(s=>typeof s==='string' && Number.isFinite(Date.parse(s)))))) throw Error();
+    ids.add(c.id);
+    return {id:c.id,title:c.title,date:c.date,startTime:c.startTime,endTime:c.endTime,type:typeof c.type==='string'?c.type:'Aula',allDay:c.allDay===true,
+      ...Object.fromEntries(optional.map(k=>[k,c[k]||''])),color:Object.hasOwn(colors,c.color)?c.color:'navy',
+      createdAt:c.createdAt||stamp(),updatedAt:c.updatedAt||stamp()};
+  });
+}
+function settingsOf(s){
+  if(!s || ![0,1].includes(s.weekStart) || ![null,'day','week','month'].includes(s.view) || !Object.hasOwn(colors,s.color)) throw Error();
+  return {weekStart:1,view:s.view,color:s.color};
+}
+function read(){
+  try{
+    const stored=JSON.parse(localStorage.getItem(key));
+    if(stored) return {lessons:normalize(stored.lessons),settings:settingsOf(stored.settings)};
+    return {lessons:normalize(JSON.parse(localStorage.getItem('capelania-aulas-v1'))||[],true),settings:{...prefs}};
+  }catch{return {lessons:[],settings:{...prefs}}}
+}
+let data=read(), selected=today(), editing=null, active=null, removed=null, pending=null;
+let interaction=null, skipClickUntil=0, lower=480, upper=1320;
+const step=44;
+const grid=$('grid'), calendar=$('calendar');
+const field = name => $('form').elements.namedItem(name);
+const view = () => {const v=data.settings.view||'month';return phone.matches&&v==='week'?'day':v};
+const startWeek = s => shift(s,-((date(s).getDay()-1+7)%7));
+const fullRange = () => Array.from({length:7},(_,i)=>shift(startWeek(selected),i));
+const shown = () => view()==='month'?monthDays(selected):view()==='day'?[selected]:fullRange();
+const px = n => (n-lower)*step/30;
+function commit(next){
+  try{localStorage.setItem(key,JSON.stringify(next));data=next;return true}
+  catch{notify('O navegador não conseguiu guardar as alterações.');return false}
+}
+let noticeTimer;
+function notify(message,undo=false){
+  clearTimeout(noticeTimer);
+  const toast=$('toast');
+  toast.replaceChildren(document.createTextNode(message));
+  if(undo){
+    const button=document.createElement('button');
+    button.textContent='Desfazer';
+    button.onclick=()=>{
+      if(removed && commit({...data,lessons:[...data.lessons,removed]})){
+        removed=null;render();$('add').focus();notify('Exclusão desfeita.');
+      }
+    };
+    toast.append(button);
+  }else noticeTimer=setTimeout(()=>toast.replaceChildren(),4000);
+}
+function weekLabel(days){
+  const a=days[0],b=days[6], options={day:'numeric',month:'long'};
+  const left=a.slice(0,7)===b.slice(0,7)?date(a).getDate():format(a,a.slice(0,4)===b.slice(0,4)?options:{...options,year:'numeric'});
+  return left+' – '+format(b,{...options,year:'numeric'});
+}
+const API_PADRAO='https://api-ecwc.onrender.com';
+const defaultApi=API_PADRAO;
+const ENABLE_LOCAL=false; // modo local desligado: o sistema usa só a API
+const apiStorage='capelania-api-session';
+const defaultTypes=[{nome:'Aula',cor:'#2e5274'},{nome:'Feriado',cor:'#923f50'},{nome:'Retiro',cor:'#466452'},{nome:'Recesso',cor:'#8b6b2c'}];
+let apiSession=null,workspaceReady=false;
+try{
+  const stored=JSON.parse(sessionStorage.getItem(apiStorage));
+  if(stored&&typeof stored.token==='string'&&['admin','aluno'].includes(stored.role)&&['http:','https:'].includes(new URL(stored.url).protocol))apiSession=stored;
+}catch{}
+if(apiSession&&location.protocol==='file:')apiSession.url=defaultApi;
+let remote=true,remoteEvents=[],eventTypes=[...defaultTypes],remoteBusy=false,remoteLoading=false,remoteError='',loadNumber=0;
+let miniMonth=selected;
+const events=()=>remote?remoteEvents:data.lessons;
+const canWrite=()=>!!apiSession&&apiSession.role==='admin'&&(!remote||!remoteBusy&&!remoteLoading&&!remoteError);
+function eventColor(c){
+  const type=eventTypes.find(t=>t.nome.toLowerCase()===(c.type||'Aula').toLowerCase());
+  return remote?(type?.cor||'#2e5274'):(colors[c.color]||'#2e5274');
+}
+function monthDays(s){
+  const d=date(s);d.setDate(1);const first=startWeek(iso(d));
+  return Array.from({length:42},(_,i)=>shift(first,i));
+}
+function validateApiUrl(raw){
+  const u=new URL(raw);
+  if(!['http:','https:'].includes(u.protocol)||u.username||u.password||u.search||u.hash)throw Error('Informe um endereço válido para a API.');
+  if(u.protocol!=='https:'&&!['localhost','127.0.0.1','[::1]'].includes(u.hostname))throw Error('Use um endereço HTTPS para a API.');
+  if(location.protocol==='https:'&&u.protocol!=='https:')throw Error('Para usar esta página publicada, informe uma API com HTTPS.');
+  return u.href.replace(/\/$/,'');
+}
+function clearSession(){
+  loadNumber++;apiSession=null;remoteEvents=[];remoteLoading=false;remoteBusy=false;remoteError='';
+  try{sessionStorage.removeItem(apiStorage)}catch{}
+  if(workspaceReady)resetWorkspaceSession();
+}
+async function requestApi(path,{method='GET',body,token=apiSession?.token,url=apiSession?.url,timeout=60000}={}){
+  if(typeof token==='string'&&token.startsWith('local'))return localApi(path,method,body);
+  const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),timeout);
+  try{
+    const headers={Accept:'application/json'};
+    if(token)headers.Authorization='Bearer '+token.replace(/^Bearer\s+/i,'');
+    if(body!==undefined)headers['Content-Type']='application/json';
+    const limite=new Promise((_,rejeitar)=>controller.signal.addEventListener('abort',()=>{const e=new Error('tempo esgotado');e.name='AbortError';rejeitar(e)}));
+    const response=await Promise.race([fetch(url+path,{method,headers,body:body===undefined?undefined:JSON.stringify(body),credentials:'omit',cache:'no-store'}),limite]);
+    let result=null;const text=await response.text();
+    if(text){try{result=JSON.parse(text)}catch{if(response.ok)throw Error('A API retornou uma resposta em formato inesperado.')}}
+    if(!response.ok){
+      if(response.status===401&&token){
+        clearSession();remote=true;remoteError='Sua sessão expirou. Entre novamente.';render();
+      }
+      const message=result?.erro||result?.error||result?.mensagem||result?.message;
+      throw Error(typeof message==='string'?message:response.status===403?'Este acesso não tem permissão para essa operação.':response.status===401?'Não foi possível entrar. Confira os dados.':'A API não concluiu a operação ('+response.status+').');
+    }
+    return result;
+  }catch(error){
+    if(error.name==='AbortError'){
+      const failure=Error(method==='GET'?'O servidor demorou para responder. Tente atualizar.':'O servidor demorou. Atualize esta área para conferir se a alteração foi salva antes de tentar novamente.');
+      failure.uncertain=method!=='GET';throw failure;
+    }
+    if(error instanceof TypeError){
+      const failure=Error(method==='GET'?'Não foi possível conectar ao sistema. Confira sua conexão.':'Não foi possível confirmar a alteração. Atualize esta área para conferir os dados antes de tentar novamente.');
+      failure.uncertain=method!=='GET';throw failure;
+    }
+    throw error;
+  }finally{clearTimeout(timer)}
+}
+/* ---------- MODO LOCAL: senha 1221 (dados só neste navegador) ---------- */
+const LOCAL_DB='capelania-local-db-v1',LOCAL_PASSWORD='1221';
+const isLocal=()=>typeof apiSession?.token==='string'&&apiSession.token.startsWith('local');
+let memDb=null;  // reserva quando o navegador bloqueia o armazenamento (os dados valem até fechar a aba)
+function localLoad(){
+  if(memDb)return memDb;
+  try{const d=JSON.parse(localStorage.getItem(LOCAL_DB));if(d&&Array.isArray(d.students))return d}catch{}
+  return {students:[],events:[],attendance:{},types:defaultTypes.map(t=>({...t})),next:1,adminPassword:LOCAL_PASSWORD};
+}
+async function localApi(path,method='GET',body={}){
+  body=body||{};
+  const u=new URL(path,'http://local'),seg=u.pathname.split('/').filter(Boolean),q=u.searchParams;
+  const db=localLoad(),admin=apiSession?.role==='admin',id=decodeURIComponent(seg[1]||'');
+  const deny=()=>{throw Error('Este acesso não tem permissão para essa operação.')};
+  const save=()=>{try{localStorage.setItem(LOCAL_DB,JSON.stringify(db))}catch{memDb=db}return {ok:true}};
+  const digits=v=>String(v||'').replace(/\D/g,'');
+  const sameDigits=(a,b)=>digits(a)===digits(b);
+  if(seg[0]==='tipos-evento'){
+    if(method==='GET')return {tipos_evento:db.types};
+    if(!admin)deny();
+    if(db.types.some(t=>t.nome.toLowerCase()===String(body.nome).toLowerCase()))throw Error('Já existe um tipo com esse nome.');
+    db.types.push({nome:String(body.nome),cor:String(body.cor)});return save();
+  }
+  if(seg[0]==='eventos'){
+    if(method==='GET'){
+      const prefix=q.get('ano')+'-'+pad(Number(q.get('mes')));
+      return {eventos:db.events.filter(e=>e.data.startsWith(prefix))};
+    }
+    if(!admin)deny();
+    if(method==='POST'){db.events.push({...body,id:String(db.next++)});return save()}
+    if(!db.events.some(e=>e.id===id))throw Error('Evento não encontrado.');
+    if(method==='PUT')db.events=db.events.map(e=>e.id===id?{...body,id}:e);
+    if(method==='DELETE')db.events=db.events.filter(e=>e.id!==id);
+    return save();
+  }
+  if(seg[0]==='alunos'){
+    if(!admin)deny();
+    if(method==='GET'){
+      let rows=db.students;const busca=(q.get('busca')||'').toLowerCase(),mes=q.get('mes'),ano=q.get('ano');
+      if(busca)rows=rows.filter(r=>r.nome.toLowerCase().includes(busca)||(digits(busca)&&digits(r.telefone).includes(digits(busca))));
+      if(ano)rows=rows.filter(r=>r.data_cadastro.slice(0,4)===ano&&(!mes||r.data_cadastro.slice(5,7)===pad(Number(mes))));
+      return {alunos:rows};
+    }
+    if(method==='DELETE'){db.students=db.students.filter(r=>r.id!==id);return save()}  // a frequência é mantida
+    if(db.students.some(r=>r.id!==id&&sameDigits(r.telefone,body.telefone)))throw Error('Já existe um aluno com esse telefone.');
+    if(method==='POST')db.students.push({id:String(db.next++),nome:body.nome,telefone:digits(body.telefone),senha:String(body.senha),data_cadastro:today()});
+    else{
+      const row=db.students.find(r=>r.id===id);if(!row)throw Error('Aluno não encontrado.');
+      Object.assign(row,{nome:body.nome,telefone:digits(body.telefone),senha:String(body.senha)});  // data_cadastro preservada
+    }
+    return save();
+  }
+  if(seg[0]==='frequencia'){
+    const history=sid=>Object.keys(db.attendance).filter(d=>db.attendance[d][sid]).sort().map(d=>({data:d,situacao:db.attendance[d][sid]}));
+    if(seg[1]==='minha'){
+      const sid=String(apiSession.token).split(':')[2],row=db.students.find(r=>r.id===sid);
+      if(apiSession.role!=='aluno'||!row)deny();
+      return {aluno:{id:row.id,nome:row.nome,telefone:row.telefone,data_cadastro:row.data_cadastro},historico:history(sid)};
+    }
+    if(!admin)deny();
+    if(seg[1]==='chamada'){
+      const day=q.get('data'),rec=db.attendance[day]||{};
+      return {alunos:db.students.map(r=>({aluno_id:r.id,nome:r.nome,situacao:rec[r.id]||null,registrado:!!rec[r.id]}))};
+    }
+    if(seg[1]==='chamadas')return {chamadas:Object.keys(db.attendance).filter(d=>Object.keys(db.attendance[d]).length).sort().reverse()};
+    if(seg[1]==='aluno')return {historico:history(id)};
+    if(method==='POST'){
+      const rec=db.attendance[body.data]=db.attendance[body.data]||{};
+      for(const r of body.registros||[]){
+        if(!['presente','ausente'].includes(r.situacao))throw Error('Situação inválida.');
+        rec[String(r.aluno_id)]=r.situacao;  // um registro por aluno e data
+      }
+      return save();
+    }
+  }
+  if(seg[0]==='configuracoes'){
+    if(!admin)deny();
+    if(seg[1]==='senha-admin'){db.adminPassword=String(body.nova_senha);return save()}
+    if(seg[1]==='deletar-tudo'){
+      if(body.confirmacao!=='DELETAR')throw Error('Digite DELETAR para confirmar.');
+      Object.assign(db,{students:[],events:[],attendance:{},types:defaultTypes.map(t=>({...t})),next:1});  // senha administrativa mantida
+      return save();
+    }
+  }
+  throw Error('A operação não está disponível no modo local.');
+}
+function extractList(result,key){
+  if(Array.isArray(result))return result;
+  if(Array.isArray(result?.[key]))return result[key];
+  if(Array.isArray(result?.data))return result.data;
+  if(Array.isArray(result?.data?.[key]))return result.data[key];
+  throw Error('A resposta de '+key+' não está no formato esperado.');
+}
+function fromApi(row){
+  const id=row.id??row.evento_id;
+  const day=row.data;
+  const begin=row.hora_inicio?String(row.hora_inicio).slice(0,5):'';
+  const end=row.hora_fim?String(row.hora_fim).slice(0,5):'';
+  const allDay=!begin&&!end;
+  if(id===null||id===undefined||!dateOK(day)||(!allDay&&(!timeOK(begin)||!timeOK(end)||end<=begin)))throw Error('Um evento retornado pela API tem data, identificação ou horários inválidos.');
+  return {id:String(id),date:day,startTime:begin,endTime:end,allDay,
+    title:String(row.disciplina||row.tipo||'Evento'),type:String(row.tipo||'Aula'),
+    teacher:String(row.catequista||''),notes:String(row.observacoes||''),group:'',location:'',color:'navy',
+    createdAt:row.created_at||stamp(),updatedAt:row.updated_at||stamp()};
+}
+function toApi(c){
+  // Empty time values explicitly clear previous hours when changing an event to all-day.
+  return {data:c.date,hora_inicio:c.allDay?'':c.startTime,hora_fim:c.allDay?'':c.endTime,
+    tipo:c.type||'Aula',disciplina:c.title,catequista:c.teacher||'',observacoes:c.notes||''};
+}
+async function loadRemote(){
+  if(!remote||!apiSession)return;
+  const number=++loadNumber;
+  remoteLoading=true;remoteError='';render();
+  try{
+    const months=[...new Set(shown().map(s=>s.slice(0,7)))];
+    const [types,...pages]=await Promise.all([
+      requestApi('/tipos-evento'),
+      ...months.map(m=>requestApi('/eventos?mes='+Number(m.slice(5))+'&ano='+m.slice(0,4)))
+    ]);
+    const nextTypes=extractList(types,'tipos_evento').map(t=>typeof t==='string'?{nome:t,cor:'#2e5274'}:t);
+    if(nextTypes.some(t=>typeof t.nome!=='string'||!/^#[0-9a-f]{6}$/i.test(t.cor)))throw Error('Os tipos de evento retornados pela API têm um formato inesperado.');
+    const rows=pages.flatMap(p=>extractList(p,'eventos')).map(fromApi);
+    if(number!==loadNumber||!remote)return;
+    const unique=new Map();
+    for(const row of rows)unique.set(row.id,row);
+    eventTypes=nextTypes.length?nextTypes:[...defaultTypes];remoteEvents=[...unique.values()];
+  }catch(error){
+    if(number!==loadNumber)return;
+    remoteEvents=[];remoteError=error.message;
+  }finally{
+    if(number===loadNumber){remoteLoading=false;render()}
+  }
+}
+function setFormBusy(form,busy){
+  for(const b of form.querySelectorAll('button,input,select,textarea'))b.disabled=busy;
+  form.setAttribute('aria-busy',String(busy));
+}
+async function saveEvent(c,existing,errorNode=null){
+  if(!canWrite())return false;
+  if(!remote){
+    const lessons=existing?data.lessons.map(x=>x.id===c.id?c:x):[...data.lessons,c];
+    return commit({lessons,settings:{...data.settings,color:c.color||data.settings.color}});
+  }
+  remoteBusy=true;renderChrome();if(errorNode)errorNode.textContent='';
+  if(errorNode)setFormBusy($('form'),true);
+  try{
+    await requestApi('/eventos'+(existing?'/'+encodeURIComponent(c.id):''),{method:existing?'PUT':'POST',body:toApi(c)});
+    return true;
+  }catch(error){
+    if(error.uncertain)remoteError=error.message;
+    if(errorNode)errorNode.textContent=error.message;
+    else notify(error.message);
+    return false;
+  }finally{
+    remoteBusy=false;if(errorNode)setFormBusy($('form'),false);renderChrome();
+  }
+}
+function fillTypes(value){
+  const select=$('eventType');select.replaceChildren();
+  const types=[...eventTypes];
+  if(!types.some(t=>t.nome.toLowerCase()===value.toLowerCase()))types.push({nome:value,cor:'#2e5274'});
+  for(const type of types){
+    const option=document.createElement('option');option.value=type.nome;option.textContent=type.nome;select.append(option);
+    if(type.nome.toLowerCase()===value.toLowerCase())select.value=type.nome;
+  }
+  const found=types.find(t=>t.nome.toLowerCase()===value.toLowerCase());select.value=found.nome;
+}
+function syncAllDay(){
+  const allDay=$('allDay').checked;
+  for(const el of document.querySelectorAll('.timed-field'))el.hidden=allDay;
+  for(const k of ['startTime','endTime'])field(k).required=!allDay;
+  field('title').required=!allDay;
+}
+$('allDay').onchange=syncAllDay;
+$('eventType').onchange=()=>{
+  if(!editing){$('allDay').checked=$('eventType').value.toLowerCase()!=='aula';syncAllDay()}
+};
+function eventChip(c,className){
+  const b=document.createElement('button');b.className=className;
+  b.style.setProperty('--mark',eventColor(c));
+  b.textContent=(c.allDay||(phone.matches&&className==='month-event')?'':c.startTime+' ')+c.title;
+  b.setAttribute('aria-label',c.title+', '+(c.allDay?'dia inteiro':c.startTime+' – '+c.endTime)+', '+full(c.date));
+  b.onclick=()=>openDetails(c);return b;
+}
+function renderMonth(){
+  $('main').classList.remove('daily');$('days').replaceChildren();
+  $('period').textContent=cap(format(selected,{month:'long',year:'numeric'}));
+  $('prev').setAttribute('aria-label','Mês anterior');$('next').setAttribute('aria-label','Próximo mês');
+  grid.className='month-grid';grid.replaceChildren();
+  for(let i=0;i<7;i++){const h=document.createElement('div');h.className='month-weekday';h.textContent=cap(format(shift(startWeek(selected),i),{weekday:'short'}));grid.append(h)}
+  for(const s of monthDays(selected)){
+    const cell=document.createElement('div');cell.className='month-cell'+(s.slice(0,7)!==selected.slice(0,7)?' out':'')+(s===today()?' today':'');
+    const b=document.createElement('button');b.className='month-date';b.textContent=date(s).getDate();b.setAttribute('aria-label','Ver '+full(s));
+    b.onclick=()=>{if(commit({...data,settings:{...data.settings,view:'day'}}))navigate(s)};
+    cell.append(b);
+    for(const c of events().filter(c=>c.date===s).sort((a,b)=>a.startTime.localeCompare(b.startTime)))cell.append(eventChip(c,'month-event'));
+    grid.append(cell);
+  }
+}
+function renderMini(){
+  $('miniTitle').textContent=cap(format(miniMonth,{month:'long',year:'numeric'}));
+  const host=$('miniGrid');host.replaceChildren();
+  for(let i=0;i<7;i++){const el=document.createElement('span');el.textContent=format(shift(startWeek(miniMonth),i),{weekday:'short'}).slice(0,1).toUpperCase();host.append(el)}
+  for(const s of monthDays(miniMonth)){
+    const b=document.createElement('button');b.textContent=date(s).getDate();
+    b.className=(s.slice(0,7)!==miniMonth.slice(0,7)?'out ':'')+(s===selected?'selected ':'')+(s===today()?'today':'');
+    b.setAttribute('aria-label',full(s));b.onclick=()=>navigate(s);host.append(b);
+  }
+}
+for(const [id,direction] of [['miniPrev',-1],['miniNext',1]])$(id).onclick=()=>{const d=date(miniMonth);d.setDate(1);d.setMonth(d.getMonth()+direction);miniMonth=iso(d);renderMini()};
+function renderChrome(){
+  syncAccessGate();
+  document.body.classList.toggle('remote',remote);
+  $('viewSelect').value=view();
+  $('add').hidden=remote&&apiSession?.role!=='admin';
+  $('add').disabled=!canWrite();
+  $('statusLine').classList.toggle('failed',!!remoteError);
+  $('statusMessage').textContent=remote?(remoteError||(remoteLoading?'Carregando eventos…':remoteBusy?'Salvando alteração…':apiSession?(apiSession.role==='aluno'?'Agenda compartilhada · somente leitura':'Agenda compartilhada'):'Entre para consultar a agenda.')):'';
+  $('refresh').hidden=!remote||!apiSession||remoteLoading||remoteBusy;
+  $('connectionBtn').textContent=apiSession?'Sair':'Entrar';
+  document.querySelector('.brand small').textContent='Capelania Militar · Catequese'+(isLocal()?' · MODO LOCAL':'');
+  $('connectionBtn').setAttribute('aria-label',apiSession?'Sair (conectado como '+(apiSession.role==='admin'?'catequista':'aluno')+')':'Entrar');
+  $('statusLine').hidden=!remote;
+  $('legend').replaceChildren();$('legendInline').replaceChildren();
+  for(const host of [$('legend'),$('legendInline')])for(const type of eventTypes){
+    const row=document.createElement('div');row.className='legend-item';
+    const mark=document.createElement('span');mark.className='swatch';mark.style.setProperty('--mark',type.cor);mark.setAttribute('aria-hidden','true');
+    row.append(mark,document.createTextNode(type.nome));host.append(row);
+  }
+  const weekOption=$('viewSelect').querySelector('[value=week]');weekOption.disabled=weekOption.hidden=phone.matches;
+  renderMini();
+  if(workspaceReady)renderWorkspace();
+}
+const sameDigitsLogin=(a,b)=>String(a||'').replace(/\D/g,'')===String(b||'').replace(/\D/g,'');
+function syncLoginFields(){
+  const role=$('loginRole').value;
+  const chosen=role==='admin'||role==='aluno';
+  $('loginFields').hidden=!chosen;
+  $('loginSubmit').hidden=!chosen;
+  $('loginUserField').hidden=role!=='aluno';
+  $('loginUser').disabled=role!=='aluno';
+  $('loginUser').required=role==='aluno';
+  $('loginPassword').disabled=!chosen;
+  $('loginUser').inputMode='tel';
+  $('loginPassword').inputMode=role==='aluno'?'numeric':'text';
+  if(role==='aluno')$('loginPassword').setAttribute('pattern','[0-9]+');else $('loginPassword').removeAttribute('pattern');
+  $('userHint').textContent=role==='aluno'?'Informe o telefone cadastrado com DDD e sua senha numérica.':'Informe a senha administrativa compartilhada entre os catequistas.';
+}
+function syncAccessGate(){
+  const locked=!apiSession;
+  document.body.classList.toggle('auth-locked',locked);
+  for(const el of [document.querySelector('header'),document.querySelector('.shell')]){
+    el.inert=locked;
+    if(locked)el.setAttribute('aria-hidden','true');else el.removeAttribute('aria-hidden');
+  }
+  $('localAccess').hidden=true;
+  if(locked){
+    for(const dialog of document.querySelectorAll('dialog[open]'))if(dialog.id!=='connection')dialog.close();
+    if(!$('connection').open||$('loginForm').hidden)openConnection();
+  }
+}
+function openConnection(){
+  $('loginError').textContent='';$('apiUrl').value=apiSession?.url||defaultApi;
+  $('loginForm').hidden=!!apiSession;$('connectedPanel').hidden=!apiSession;
+  $('localAccess').hidden=true;
+  $('sessionLabel').textContent=apiSession?.role==='admin'?'Conectado como catequista':'Conectado como aluno';
+  if(!apiSession){chooseRole('');$('loginUser').value='';$('loginPassword').value=''}
+  if(!$('connection').open)$('connection').showModal();
+  if(!apiSession)document.querySelector('.role-choice button')?.focus();
+}
+$('connection').addEventListener('cancel',e=>{if(!apiSession)e.preventDefault()});
+$('connection').addEventListener('close',()=>{if(!apiSession&&!$('connection').open)openConnection()});
+$('connectionBtn').onclick=()=>apiSession?requestLogout():openConnection();
+$('openConnection').onclick=()=>{$('settings').close();openConnection()};
+function chooseRole(role){
+  $('loginRole').value=role;
+  for(const b of document.querySelectorAll('.role-choice button'))b.setAttribute('aria-pressed',String(b.dataset.role===role));
+  syncLoginFields();$('loginError').textContent='';
+  if(role)(role==='aluno'?$('loginUser'):$('loginPassword')).focus();
+}
+for(const b of document.querySelectorAll('.role-choice button'))b.onclick=()=>chooseRole(b.dataset.role);
+$('loginForm').onsubmit=async e=>{
+  e.preventDefault();
+  const role=$('loginRole').value;
+  if(!['admin','aluno'].includes(role))return;
+  let url=null;
+  const body={senha:$('loginPassword').value};
+  if(!body.senha){$('loginError').textContent='Informe a senha.';return}
+  if(role==='aluno')body.telefone=$('loginUser').value.replace(/\D/g,'');
+  if(role==='aluno'&&!/^\d{10,13}$/.test(body.telefone)){$('loginError').textContent='Informe seu telefone com DDD.';return}
+  setFormBusy($('loginForm'),true);$('loginError').textContent='Entrando… se o servidor estiver dormindo, a primeira vez pode levar até 1 minuto.';
+  try{
+    const local=localLoad();let result=null;
+    if(ENABLE_LOCAL&&role==='admin'&&body.senha===local.adminPassword)result={token:'local',papel:'admin'};
+    else if(ENABLE_LOCAL&&role==='aluno'){
+      const row=local.students.find(r=>sameDigitsLogin(r.telefone,body.telefone)&&r.senha===body.senha);
+      if(row)result={token:'local:aluno:'+row.id,papel:'aluno',aluno:{id:row.id,nome:row.nome,telefone:row.telefone,data_cadastro:row.data_cadastro}};
+    }
+    if(!result){
+      try{url=validateApiUrl($('apiUrl').value.trim())}
+      catch{throw Error('Não foi possível encontrar o servidor. Abra o site pelo endereço publicado ou use a senha do modo local.')}
+      result=await requestApi('/auth/login-'+role,{method:'POST',body,token:null,url});
+    }
+    const token=result?.token||result?.access_token||result?.data?.token;
+    if(typeof token!=='string'||!token.trim())throw Error('O login respondeu sem um token de acesso válido.');
+    const actualRole=result?.papel||result?.role||role;
+    if(!['admin','aluno'].includes(actualRole)||actualRole!==role)throw Error('O perfil retornado pelo servidor não corresponde ao acesso escolhido.');
+    apiSession={token,url:url||defaultApi,role:actualRole};
+    if(actualRole==='aluno'){
+      apiSession.telefone=body.telefone;
+      apiSession.profile=typeof CatequeseData!=='undefined'?CatequeseData.profile(result):{};
+    }
+    try{sessionStorage.setItem(apiStorage,JSON.stringify(apiSession))}catch{}
+    remote=true;remoteEvents=[];remoteError='';removed=null;
+    if(workspaceReady)workspaceSessionChanged();
+    $('loginPassword').value='';$('loginUser').value='';$('connection').close();render();await loadRemote();
+    if(isLocal()){if(apiSession.role==='admin')await CatequeseWorkspace.openPage('calendar',false);notify('Modo local: os dados ficam só neste navegador.')}
+  }catch(error){$('loginError').textContent=error.message}
+  finally{setFormBusy($('loginForm'),false)}
+};
+$('useLocal').onclick=()=>{
+  if(!apiSession||apiSession.role!=='admin')return;
+  loadNumber++;remoteEvents=[];remoteLoading=false;remoteError='';remote=false;eventTypes=[...defaultTypes];$('connection').close();render();notify('Agenda local aberta.');
+};
+function requestLogout(){
+  if(typeof CatequeseWorkspace!=='undefined'&&CatequeseWorkspace.unsaved()){notify('Salve a chamada antes de sair.');return}
+  clearSession();remote=true;eventTypes=[...defaultTypes];$('connection').close();render();openConnection();
+}
+$('logout').onclick=requestLogout;
+$('refresh').onclick=loadRemote;
+$('confirmDelete').onclick=async()=>{
+  if(!canWrite()||!active)return;
+  remoteBusy=true;$('confirmDelete').disabled=true;$('deleteError').textContent='';renderChrome();
+  try{
+    await requestApi('/eventos/'+encodeURIComponent(active.id),{method:'DELETE'});
+    $('deleteDialog').close();await loadRemote();notify('Evento excluído.');
+  }catch(error){$('deleteError').textContent=error.message}
+  finally{remoteBusy=false;$('confirmDelete').disabled=false;renderChrome()}
+};
+
+</script>
+<script>
+function render(){
+  const savedScroll=calendar.scrollTop;
+  const days=shown(), daily=view()==='day';
+  renderChrome();
+  if(view()==='month'){renderMonth();return}
+  grid.className='grid';
+  $('main').classList.toggle('daily',daily);
+  $('period').textContent=daily?cap(format(selected,{weekday:'long',day:'numeric',month:'long'})):weekLabel(days);
+  $('prev').setAttribute('aria-label',daily?'Dia anterior':'Semana anterior');
+  $('next').setAttribute('aria-label',daily?'Próximo dia':'Próxima semana');
+  $('viewSelect').value=view();
+  
+  $('days').replaceChildren();
+  if(daily) for(let i=-3;i<=3;i++){
+    const s=shift(selected,i),b=document.createElement('button'),number=document.createElement('strong');
+    number.textContent=date(s).getDate();
+    b.append(format(s,{weekday:'short'}).slice(0,3).toUpperCase(),number);
+    b.setAttribute('aria-label',full(s));b.setAttribute('aria-pressed',s===selected);
+    if(s===today()) b.setAttribute('aria-current','date');
+    b.onclick=()=>{navigate(s);$('days').querySelector('[aria-pressed=true]').focus()};
+    $('days').append(b);
+  }
+  const lessons=events().filter(c=>days.includes(c.date)&&!c.allDay);
+  lower=lessons.reduce((n,c)=>Math.min(n,Math.floor(minutes(c.startTime)/30)*30),480);
+  upper=lessons.reduce((n,c)=>Math.max(n,Math.ceil(minutes(c.endTime)/30)*30),1320);
+  grid.replaceChildren();
+  grid.style.setProperty('--columns',days.length);
+  grid.style.setProperty('--slots',(upper-lower)/30);
+  for(const s of [null,...days]){
+    const head=document.createElement('div');head.className='head';
+    if(s){
+      const num=document.createElement('b');num.textContent=date(s).getDate();
+      head.append(cap(format(s,{weekday:'short'})),num);
+      if(s===today()) head.classList.add('today');
+    }else head.textContent='Hora';
+    grid.append(head);
+  }
+  if(events().some(c=>days.includes(c.date)&&c.allDay)){
+    for(const s of [null,...days]){
+      const cell=document.createElement('div');cell.className='all-day-cell';
+      if(!s)cell.textContent='Dia inteiro';
+      else for(const c of events().filter(c=>c.date===s&&c.allDay))cell.append(eventChip(c,'all-day-event'));
+      grid.append(cell);
+    }
+  }
+  const ruler=document.createElement('div');ruler.className='ruler';ruler.setAttribute('aria-hidden','true');
+  for(let n=lower;n<upper;n+=30){
+    const t=document.createElement('span');t.style.top=px(n)+'px';t.textContent=time(n);ruler.append(t);
+  }
+  grid.append(ruler);
+  for(const s of days){
+    const col=document.createElement('div');col.className='column';col.dataset.date=s;
+    col.setAttribute('role','group');col.setAttribute('aria-label',full(s));
+    for(let n=lower;apiSession?.role==='admin'&&n<upper;n+=30){
+      const slot=document.createElement('button');slot.className='slot';slot.style.top=px(n)+'px';
+      slot.dataset.minute=n;slot.setAttribute('aria-label','Marcar aula às '+time(n)+', '+full(s));
+      slot.onclick=e=>{
+        if(e.detail && performance.now()<skipClickUntil)return;
+        openEditor(null,s,n,Math.min(n+60,upper,1439));
+      };
+      col.append(slot);
+    }
+    renderLessons(col,lessons.filter(c=>c.date===s));
+    grid.append(col);
+  }
+  clock();
+  calendar.scrollTop=savedScroll;
+}
+function renderLessons(col,lessons){
+  const sorted=lessons.sort((a,b)=>a.startTime.localeCompare(b.startTime)||b.endTime.localeCompare(a.endTime));
+  let cluster=[], lanes=[], edge='';
+  function flush(){
+    for(const {c,lane} of cluster) renderLesson(col,c,lane,lanes.length);
+    cluster=[];lanes=[];edge='';
+  }
+  for(const c of sorted){
+    if(c.startTime>=edge)flush();
+    let lane=lanes.findIndex(end=>end<=c.startTime);
+    if(lane<0)lane=lanes.length;
+    lanes[lane]=c.endTime;edge=edge>c.endTime?edge:c.endTime;cluster.push({c,lane});
+  }
+  flush();
+}
+function renderLesson(col,c,lane,count){
+  const b=document.createElement('button');b.className='lesson';b.dataset.id=c.id;
+  const a=minutes(c.startTime),z=minutes(c.endTime),height=px(z)-px(a);
+  Object.assign(b.style,{top:px(a)+'px',height:height+'px',left:'calc('+lane*100/count+'% + 2px)',width:'calc('+100/count+'% - 4px)'});
+  const color=eventColor(c);
+  b.style.setProperty('--event-color',color);
+  const rgb=color.slice(1).match(/../g).map(h=>{const v=parseInt(h,16)/255;return v<=.04045?v/12.92:((v+.055)/1.055)**2.4});
+  b.style.color=.2126*rgb[0]+.7152*rgb[1]+.0722*rgb[2]>.179?'#132c3e':'#fff';
+  const label=c.startTime+' – '+c.endTime;
+  b.setAttribute('aria-label',c.title+', '+label+', '+full(c.date));b.title=c.title+' · '+label;
+  const title=document.createElement('strong');title.textContent=c.title;b.append(title);
+  if(height>=31){const t=document.createElement('small');t.textContent=label;b.append(t)}
+  if(height>=65 && count<=2){
+    const meta=document.createElement('small');meta.textContent=[c.teacher,c.group,c.location].filter(Boolean).join(' · ');b.append(meta);
+  }
+  const grip=document.createElement('span');grip.className='resize';grip.setAttribute('aria-hidden','true');b.append(grip);
+  b.onclick=e=>{if(!e.detail || performance.now()>=skipClickUntil) openDetails(c)};
+  col.append(b);
+}
+function clock(){
+  grid.querySelector('.now')?.remove();
+  const now=new Date(), n=now.getHours()*60+now.getMinutes();
+  if(n<lower||n>=upper)return;
+  const col=grid.querySelector('[data-date="'+today()+'"]');
+  if(!col)return;
+  const marker=document.createElement('div'),badge=document.createElement('span');
+  marker.className='now';marker.style.top=px(n)+'px';badge.textContent=time(n);marker.append(badge);col.append(marker);
+}
+setInterval(clock,30000);
+function scrollNow(){
+  if(view()==='month'){calendar.scrollTop=0;return}
+  const now=new Date(),n=now.getHours()*60+now.getMinutes();
+  calendar.scrollTop=px(Math.max(lower,Math.min(n-90,upper-180)));
+}
+function navigate(s){selected=s;miniMonth=s;render();if(remote)loadRemote()}
+function movePeriod(direction){
+  if(view()==='month'){
+    const d=date(selected);d.setDate(1);d.setMonth(d.getMonth()+direction);navigate(iso(d));
+  }else navigate(shift(selected,direction*(view()==='week'?7:1)));
+}
+$('prev').onclick=()=>movePeriod(-1);
+$('next').onclick=()=>movePeriod(1);
+$('today').onclick=()=>{navigate(today());if(view()!=='month')scrollNow()};
+$('viewSelect').onchange=e=>{
+  if(commit({...data,settings:{...data.settings,view:e.target.value}})){render();if(remote)loadRemote()}
+};
+let lastView=view();
+addEventListener('resize',()=>{if(lastView!==view()){lastView=view();render();if(remote)loadRemote()}});
+phone.addEventListener('change',()=>{lastView=view();render();if(remote)loadRemote()});
+</script>
+<script>
+function openEditor(c=null,s=selected,a=540,z=600){
+  if(!canWrite())return;
+  editing=c;
+  $('form').reset();$('error').textContent='';
+  $('editorTitle').textContent=c?'Editar evento':'Novo evento';
+  const values=c||{date:s,startTime:time(a),endTime:time(z),color:data.settings.color};
+  for(const k of ['title','date','startTime','endTime',...optional,'color']) if(values[k]!==undefined)field(k).value=values[k];
+  fillTypes(c?.type||'Aula');
+  $('allDay').checked=c?.allDay===true;
+  syncAllDay();
+  document.querySelectorAll('.local-field').forEach(el=>el.hidden=remote);
+  updateDuration();
+  $('editor').showModal();field('title').focus();
+}
+$('add').onclick=()=>openEditor();
+function updateDuration(){
+  const diff=minutes(field('endTime').value)-minutes(field('startTime').value);
+  $('duration').value=[30,60,90,120].includes(diff)?String(diff):'';
+}
+for(const k of ['startTime','endTime'])field(k).addEventListener('input',updateDuration);
+$('duration').onchange=()=>{
+  const start=field('startTime').value, duration=Number($('duration').value);
+  if(timeOK(start)&&duration)field('endTime').value=time(Math.min(1439,minutes(start)+duration));
+  updateDuration();
+};
+
+$('form').onsubmit=async e=>{
+  e.preventDefault();
+  if(!canWrite())return;
+  const values=Object.fromEntries(new FormData(e.currentTarget));
+  values.title=values.title.trim();values.allDay=$('allDay').checked;
+  if(!values.title&&!values.allDay){$('error').textContent='Informe a disciplina ou tema.';field('title').focus();return}
+  if(!values.allDay&&values.endTime<=values.startTime){$('error').textContent='O horário final deve ser posterior ao horário inicial.';field('endTime').focus();return}
+  if(values.allDay){values.startTime='';values.endTime='';values.title=values.title||values.type}
+  const c={...values,id:editing?.id||uid(),createdAt:editing?.createdAt||stamp(),updatedAt:stamp()};
+  const saved=await saveEvent(c,!!editing,$('error'));
+  if(!saved)return;
+  $('editor').close();selected=c.date;miniMonth=selected;render();
+  if(remote)await loadRemote();
+  notify(remote?'Evento salvo no servidor.':editing?'Evento atualizado.':'Evento salvo.');
+};
+function openDetails(c){
+  active=c;$('detailTitle').textContent=c.title;$('details').replaceChildren();
+  const lines=[cap(full(c.date))+' · '+(c.allDay?'Dia inteiro':c.startTime+' – '+c.endTime),c.type||'Aula',
+    ...[['Catequista responsável',c.teacher],['Turma',c.group],['Local',c.location],['Observações',c.notes]].filter(([,v])=>v).map(([k,v])=>k+' · '+v)];
+  for(const s of lines){const p=document.createElement('p');p.textContent=s;$('details').append(p)}
+  $('edit').hidden=!canWrite();$('remove').hidden=!canWrite();
+  $('detail').showModal();
+}
+$('edit').onclick=()=>{$('detail').close();openEditor(active)};
+$('remove').onclick=()=>{
+  if(!canWrite())return;
+  if(remote){$('detail').close();$('deleteError').textContent='';$('deleteDialog').showModal();return}
+  if(!commit({...data,lessons:data.lessons.filter(c=>c.id!==active.id)}))return;
+  removed=active;$('detail').close();render();notify('Aula excluída.',true);$('toast').querySelector('button').focus();
+};
+for(const b of document.querySelectorAll('[data-close]')) b.onclick=()=>{const dialog=b.closest('dialog');if(dialog.id==='connection'&&!apiSession)return;dialog.close()};
+$('settingsBtn').onclick=()=>{$('backupError').textContent='';$('settings').showModal()};
+$('export').onclick=()=>{
+  const url=URL.createObjectURL(new Blob([JSON.stringify({version:2,exportedAt:stamp(),...data},null,2)],{type:'application/json'}));
+  const a=document.createElement('a');a.href=url;a.download='agenda-capelania-'+today()+'.json';a.click();
+  setTimeout(()=>URL.revokeObjectURL(url),1000);
+  $('backupError').textContent='';
+};
+$('import').onclick=()=>{if(!remote)$('file').click()};
+$('file').onchange=async e=>{
+  const file=e.target.files[0];e.target.value='';if(!file)return;
+  $('backupError').textContent='';
+  try{
+    const p=JSON.parse(await file.text());
+    if(p?.version===2)pending={lessons:normalize(p.lessons),settings:settingsOf(p.settings)};
+    else if(p && p.version===undefined && Array.isArray(p.classes))pending={lessons:normalize(p.classes,true),settings:data.settings};
+    else throw Error();
+    $('restoreText').textContent='O arquivo contém '+pending.lessons.length+' aula(s). Ele vai substituir as '+data.lessons.length+' aula(s) atuais.';
+    $('restore').showModal();
+  }catch{$('backupError').textContent='Backup inválido. Os dados atuais foram preservados.'}
+};
+$('confirmImport').onclick=()=>{
+  if(!pending||remote)return;
+  if(!commit(pending)){$('restore').close();$('backupError').textContent='Não foi possível importar o backup.';return}
+  removed=null;pending=null;$('restore').close();$('settings').close();render();notify('Backup importado.');
+};
+const bound=(n,min,max)=>Math.min(max,Math.max(min,n));
+const snapped=(y,col)=>lower+Math.round((y-col.getBoundingClientRect().top)/step)*30;
+grid.addEventListener('pointerdown',e=>{
+  if(e.pointerType!=='mouse'||e.button!==0||!canWrite())return;
+  const col=e.target.closest('.column'), lesson=e.target.closest('.lesson'),slot=e.target.closest('.slot');
+  if(!col||(!slot&&!lesson))return;
+  const c=lesson&&events().find(x=>x.id===lesson.dataset.id);
+  const mode=e.target.closest('.resize')?'resize':c?'move':'create';
+  const anchor=slot?Number(slot.dataset.minute):snapped(e.clientY,col);
+  interaction={id:e.pointerId,col,anchor,c,mode,x:e.clientX,y:e.clientY,started:false};
+});
+function updateDrag(e){
+  const g=interaction;
+  if(!g||g.id!==e.pointerId)return;
+  if(!g.started&&Math.hypot(e.clientX-g.x,e.clientY-g.y)<5)return;
+  if(!g.started){
+    g.started=true;grid.setPointerCapture(e.pointerId);
+    g.preview=document.createElement('div');g.preview.className='preview';
+  }
+  g.target=g.mode==='move'?(document.elementFromPoint(e.clientX,e.clientY)?.closest('.column')||g.target||g.col):g.col;
+  const n=snapped(e.clientY,g.target), max=Math.min(upper,1439);
+  if(g.mode==='create'){
+    const end=bound(n,lower,max);
+    g.a=Math.min(g.anchor,end);g.z=Math.max(g.anchor,end);
+    if(g.a===g.z)g.z=Math.min(g.a+30,max);
+  }else if(g.mode==='resize'){
+    g.a=minutes(g.c.startTime);
+    const delta=Math.round((e.clientY-g.y)/step)*30;
+    g.z=bound(minutes(g.c.endTime)+delta,Math.min(g.a+30,max),max);
+  }else{
+    const duration=minutes(g.c.endTime)-minutes(g.c.startTime);
+    const delta=Math.round((e.clientY-g.y)/step)*30;
+    g.a=bound(minutes(g.c.startTime)+delta,lower,max-duration);g.z=g.a+duration;
+  }
+  Object.assign(g.preview.style,{left:'2px',right:'2px',top:px(g.a)+'px',height:(px(g.z)-px(g.a))+'px'});
+  g.preview.textContent=time(g.a)+' – '+time(g.z);g.target.append(g.preview);
+  e.preventDefault();
+}
+async function endDrag(e,cancel=false){
+  const g=interaction;
+  if(!g||g.id!==e.pointerId)return;
+  interaction=null;
+  if(cancel||g.started)skipClickUntil=performance.now()+350;
+  if(!g.started)return;
+  g.preview.remove();
+  if(grid.hasPointerCapture(g.id))grid.releasePointerCapture(g.id);
+  if(cancel)return;
+  if(g.mode==='create'){openEditor(null,g.col.dataset.date,g.a,g.z);return}
+  const c={...g.c,date:g.target.dataset.date,startTime:time(g.a),endTime:time(g.z),updatedAt:stamp()};
+  if(await saveEvent(c,true)){render();if(remote)await loadRemote();notify('Horário atualizado.')}
+}
+window.addEventListener('pointermove',updateDrag);
+window.addEventListener('pointerup',endDrag);
+window.addEventListener('pointercancel',e=>endDrag(e,true));
+grid.addEventListener('lostpointercapture',e=>endDrag(e,true));
+window.addEventListener('blur',()=>{if(interaction)endDrag({pointerId:interaction.id},true)});
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'&&interaction){endDrag({pointerId:interaction.id},true);e.preventDefault()}
+});
+let touch=null;
+calendar.addEventListener('touchstart',e=>{
+  if(view()==='day'&&e.touches.length===1)touch=[e.touches[0].clientX,e.touches[0].clientY];else touch=null;
+},{passive:true});
+calendar.addEventListener('touchcancel',()=>touch=null,{passive:true});
+calendar.addEventListener('touchend',e=>{
+  if(!touch)return;
+  const dx=e.changedTouches[0].clientX-touch[0],dy=e.changedTouches[0].clientY-touch[1];touch=null;
+  if(Math.abs(dx)>55&&Math.abs(dx)>1.6*Math.abs(dy)){skipClickUntil=performance.now()+350;navigate(shift(selected,dx<0?1:-1))}
+},{passive:true});
+render();scrollNow();if(remote)loadRemote();
+</script>
+<script>
+const CatequeseData = (() => {
+  'use strict';
+  const object = value => value && typeof value === 'object' && !Array.isArray(value);
+  function list(value, keys) {
+    if (Array.isArray(value)) return value;
+    if (object(value)) {
+      for (const key of keys) if (Array.isArray(value[key])) return value[key];
+      if (Array.isArray(value.data)) return value.data;
+      if (object(value.data)) return list(value.data, keys);
+    }
+    throw Error('O servidor retornou uma lista em formato inesperado.');
+  }
+  function day(value) {
+    if (typeof value !== 'string') return '';
+    let text = value.slice(0,10);
+    if (/^\d{2}\/\d{2}\/\d{4}$/.test(text)) text = text.slice(6)+'-'+text.slice(3,5)+'-'+text.slice(0,2);
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(text)) return '';
+    const parsed = new Date(text+'T12:00:00Z');
+    return Number.isFinite(+parsed) && parsed.toISOString().slice(0,10) === text ? text : '';
+  }
+  function student(row) {
+    if (!object(row)) throw Error('Um aluno retornado pelo servidor é inválido.');
+    const id = row.aluno_id ?? row.id;
+    if (id === null || id === undefined || !String(id)) throw Error('Um aluno está sem identificação no servidor.');
+    return {
+      id: String(id), nome: String(row.nome ?? row.aluno_nome ?? ''), telefone: maskTel(row.telefone),
+      senha: row.senha === undefined || row.senha === null ? null : String(row.senha),
+      cadastro: day(row.data_cadastro ?? row.criado_em ?? row.created_at ?? row.dataCadastro ?? row.data_cadastramento),
+    };
+  }
+  function situation(value) {
+    const text = String(value ?? '').toLowerCase().trim();
+    if (text === 'presente') return 'presente';
+    if (text === 'ausente' || text === 'falta') return 'ausente';
+    return null;
+  }
+  function callRows(value) {
+    return list(value,['alunos','registros','chamada']).map(row => {
+      const nested = object(row.aluno) ? row.aluno : {};
+      const id = row.aluno_id ?? row.id_aluno ?? nested.id ?? row.id;
+      if (id === null || id === undefined || !String(id)) throw Error('A chamada contém um aluno sem identificação.');
+      return { id: String(id), nome: String(row.nome ?? row.aluno_nome ?? nested.nome ?? ''),
+        situacao: row.registrado === false ? null : situation(row.situacao ?? row.status) };
+    });
+  }
+  function history(value) {
+    const rows = list(value,['historico','registros','frequencias','frequencia']);
+    const seen = new Set();
+    return rows.map(row => {
+      const data = day(row.data ?? row.data_chamada);
+      const situacao = situation(row.situacao ?? row.status);
+      if (!data || !situacao) throw Error('O histórico contém uma data ou situação inválida.');
+      if (seen.has(data)) throw Error('O servidor retornou frequência duplicada para a mesma data. Solicite a correção ao catequista.');
+      seen.add(data);
+      return { data, situacao };
+    }).sort((a,b) => b.data.localeCompare(a.data));
+  }
+  function calls(value) {
+    return [...new Set(list(value,['chamadas','datas']).map(row => {
+      const data = day(typeof row === 'string' ? row : row.data ?? row.data_chamada);
+      if (!data) throw Error('O servidor retornou uma chamada com data inválida.');
+      return data;
+    }))].sort((a,b) => b.localeCompare(a));
+  }
+  function profile(result) {
+    const row = result?.aluno || result?.usuario || result?.user || result?.data?.aluno || result;
+    if (!object(row)) return {};
+    return {
+      id: row.aluno_id === undefined && row.id === undefined ? '' : String(row.aluno_id ?? row.id),
+      nome: typeof row.nome === 'string' ? row.nome : '', telefone: maskTel(row.telefone),
+      cadastro: day(row.data_cadastro ?? row.criado_em ?? row.created_at),
+    };
+  }
+  function totals(rows) {
+    return rows.reduce((out,row) => { if (row.situacao === 'presente') out.presencas++; else if (row.situacao === 'ausente') out.faltas++; return out; },{presencas:0,faltas:0});
+  }
+  function validateStudent(values, rows, editingId = '') {
+    const nome = String(values.nome || '').trim(), telefone = String(values.telefone || '').replace(/\D/g,''), senha = String(values.senha || '');
+    if (!nome) throw Error('Informe o nome completo.');
+    if (!/^\d{10,13}$/.test(telefone)) throw Error('Informe o telefone com DDD, usando de 10 a 13 dígitos.');
+    if (!/^\d+$/.test(senha)) throw Error('A senha do aluno deve conter apenas números.');
+    if (rows.some(row => row.id !== editingId && row.telefone.replace(/\D/g,'') === telefone)) throw Error('Já existe um aluno com esse telefone.');
+    return { nome, telefone, senha };
+  }
+  return { list, day, student, situation, callRows, history, calls, profile, totals, validateStudent };
+})();
+
+const CatequeseWorkspace = (() => {
+  'use strict';
+  let page = 'calendar', boundSession = null, generation = 0, studentTicket = 0, historyTicket = 0;
+  let students = [], selectedStudents = new Set(), pendingDeletes = [], editingStudent = null, detailStudent = null;
+  let attendance = [], originalAttendance = [], attendanceDay = '', attendanceDirty = false, attendanceBusy = false, attendanceTicket = 0;
+  let ownHistory = [], myProfile = {}, eraseBusy = false;
+  const admin = () => apiSession?.role === 'admin';
+  const sameSession = (session, version) => session === apiSession && version === generation;
+  const labels = { home:'Início', calendar:'Calendário', students:'Alunos', attendance:'Frequência', student:'Meu painel', config:'Configurações', erase:'Deletar tudo' };
+  function node(tag, attributes = {}, ...children) {
+    const element = document.createElement(tag);
+    for (const [key,value] of Object.entries(attributes)) {
+      if (key === 'className') element.className = value;
+      else if (key === 'text') element.textContent = value;
+      else if (key.startsWith('on')) element.addEventListener(key.slice(2).toLowerCase(), value);
+      else element.setAttribute(key,String(value));
+    }
+    for (const child of children.flat()) if (child !== null && child !== undefined) element.append(typeof child === 'string' ? document.createTextNode(child) : child);
+    return element;
+  }
+  function empty(target, text) { target.replaceChildren(node('p',{className:'empty-state',text})); }
+  function message(text = '', failed = false) {
+    $('workspaceStatus').textContent = text;
+    $('workspaceStatus').classList.toggle('failed',failed);
+  }
+  function dateLabel(value) { return value ? cap(format(value,{day:'2-digit',month:'long',year:'numeric'})) : 'Não informada'; }
+  function allowed(target) {
+    if (!apiSession) return target === 'calendar';
+    return admin() ? ['home','calendar','students','attendance','config','erase'].includes(target) : ['student','calendar'].includes(target);
+  }
+  function paintShell() {
+    if (boundSession !== apiSession) reset();
+    if (!allowed(page)) page = admin() ? 'home' : apiSession ? 'student' : 'calendar';
+    $('main').hidden = page !== 'calendar';
+    $('workspace').hidden = page === 'calendar' || !apiSession;
+    $('mobileWorkspaceNav').hidden = !apiSession;
+    for (const button of document.querySelectorAll('.workspace-nav [data-page], .workspace-mobile-nav [data-page]')) {
+      button.hidden = !allowed(button.dataset.page) || !apiSession;
+      if (button.dataset.page === page) button.setAttribute('aria-current','page'); else button.removeAttribute('aria-current');
+    }
+    for (const section of document.querySelectorAll('[data-workspace]')) section.hidden = section.dataset.workspace !== page || !apiSession;
+    for (const section of document.querySelectorAll('aside > section')) section.hidden = page !== 'calendar';
+    $('workspaceTitle').textContent = labels[page] || 'Catequese';
+    $('workspaceReload').hidden = !['students','attendance','student','config'].includes(page);
+    $('settingsBtn').setAttribute('aria-label',admin() ? 'Configurações administrativas' : 'Meu acesso');
+  }
+  function reset() {
+    generation++; studentTicket++; attendanceTicket++; historyTicket++;
+    boundSession = apiSession;
+    page = admin() ? 'home' : apiSession ? 'student' : 'calendar';
+    students = []; selectedStudents = new Set(); pendingDeletes = []; editingStudent = detailStudent = null;
+    attendance = []; originalAttendance = []; attendanceDay = ''; attendanceDirty = attendanceBusy = false;
+    ownHistory = []; myProfile = {}; eraseBusy = false;
+    for (const id of ['studentList','studentProfile','myProfile','myTotals','myHistory','attendanceList','previousCalls','historyTotals','historyRecords','typeList']) $(id).replaceChildren();
+    $('studentFilters').reset(); $('studentForm').reset();
+    $('studentPasswordValue').textContent = 'Senha oculta';
+    $('studentDetailTitle').textContent = 'Dados do aluno'; $('historyTitle').textContent = 'Histórico de frequência'; $('historyStatus').textContent = '';
+    $('studentCreated').textContent = '';
+    $('studentProfile').replaceChildren();
+    $('attendanceDate').value = today();
+    $('attendancePanel').hidden = true; $('previousCalls').hidden = true;
+    $('attendanceError').textContent = '';
+    $('eraseForm').reset(); $('prepareErase').disabled = true;
+    $('adminPasswordForm').reset(); $('newAdminPassword').type = 'password';
+    $('passwordError').textContent = ''; $('studentFormError').textContent = '';
+    $('newTypeName').value = ''; $('typeError').textContent = '';
+    $('selectionCount').textContent = 'Nenhum selecionado';
+    $('selectStudents').checked = false; $('selectStudents').indeterminate = false;
+    $('deleteStudents').disabled = true;
+    message();
+  }
+  function sessionChanged() {
+    reset(); paintShell();
+    if (apiSession?.role === 'aluno') loadMine();
+  }
+  async function openPage(target, focus = true) {
+    if (!allowed(target)) { if (!apiSession) openConnection(); return; }
+    if (attendanceDirty && page === 'attendance' && target !== 'attendance') {
+      notify('Há alterações na chamada que ainda não foram salvas.');
+      $('saveAttendance').focus(); return;
+    }
+    page = target; message(); paintShell();
+    if (focus && target !== 'calendar') $('workspaceTitle').focus({preventScroll:true});
+    if (target === 'calendar') { render(); scrollNow(); if (remote) loadRemote(); }
+    else if (target === 'students') loadStudents();
+    else if (target === 'attendance') { if (!$('attendanceDate').value) $('attendanceDate').value = today(); loadAttendance(); previousCalls(); }
+    else if (target === 'student') loadMine();
+    else if (target === 'config') loadTypes();
+    else if (target === 'erase') { $('eraseForm').reset(); $('prepareErase').disabled = true; }
+  }
+  async function loadStudents() {
+    if (!admin()) return;
+    const session = apiSession, version = generation, ticket = ++studentTicket;
+    const query = new URLSearchParams();
+    const search = $('studentSearch').value.trim(), month = $('studentMonth').value, year = $('studentYear').value.trim();
+    if (month && !year) { message('Informe o ano para filtrar pelo mês de entrada.',true); return; }
+    if (year && !/^\d{4}$/.test(year)) { message('Informe um ano com quatro dígitos.',true); return; }
+    if (search) query.set('busca',search);
+    if (month) query.set('mes',month);
+    if (year) query.set('ano',year);
+    message('Carregando alunos…'); $('studentList').setAttribute('aria-busy','true');
+    try {
+      const result = await requestApi('/alunos'+(query.size?'?'+query:''));
+      if (!sameSession(session,version) || ticket !== studentTicket || !admin()) return;
+      students = CatequeseData.list(result,['alunos']).map(CatequeseData.student);
+      selectedStudents.clear(); drawStudents();
+      message(students.length ? students.length+' '+(students.length === 1 ? 'aluno encontrado.' : 'alunos encontrados.') : '');
+    } catch (error) { if (sameSession(session,version) && ticket === studentTicket) message(error.message,true); }
+    finally { if (ticket === studentTicket) $('studentList').removeAttribute('aria-busy'); }
+  }
+  function selectionChanged() {
+    const count = selectedStudents.size;
+    $('selectionCount').textContent = count ? count+' '+(count === 1 ? 'selecionado' : 'selecionados') : 'Nenhum selecionado';
+    $('deleteStudents').disabled = !count;
+    $('selectStudents').checked = students.length > 0 && count === students.length;
+    $('selectStudents').indeterminate = count > 0 && count < students.length;
+  }
+  function drawStudents() {
+    const host = $('studentList'); host.replaceChildren();
+    for (const student of students) {
+      const check = node('input',{type:'checkbox','aria-label':'Selecionar '+student.nome});
+      check.checked = selectedStudents.has(student.id);
+      check.addEventListener('change',() => { if (check.checked) selectedStudents.add(student.id); else selectedStudents.delete(student.id); selectionChanged(); });
+      const actions = node('div',{className:'student-actions'},
+        node('button',{text:'Ver dados',onClick:()=>showStudent(student)}),
+        node('button',{text:'Frequência',onClick:()=>loadHistory(student)}),
+        node('button',{text:'Editar',onClick:()=>openStudentEditor(student)}),
+        node('button',{text:'Remover',className:'danger',onClick:()=>prepareRemoval([student])}));
+      host.append(node('article',{className:'student-row'},node('label',{className:'inline-check'},check),
+        node('div',{className:'student-main'},node('strong',{text:student.nome || 'Aluno sem nome'}),node('div',{className:'student-meta',text:(student.telefone || 'Telefone não informado')+' · Cadastro: '+dateLabel(student.cadastro)})),actions));
+    }
+    if (!students.length) empty(host,'Nenhum aluno encontrado. Você pode cadastrar um aluno ou ajustar a pesquisa.');
+    $('studentListNote').textContent = 'A data de cadastro é registrada automaticamente e permanece ao editar os dados.';
+    selectionChanged();
+  }
+  function profileInto(host, profile) {
+    host.replaceChildren();
+    for (const [label,value] of [['Nome completo',profile.nome || 'Não informado'],['Telefone',profile.telefone || 'Não informado'],['Data de cadastro',dateLabel(profile.cadastro)]]) {
+      host.append(node('div',{},node('dt',{text:label}),node('dd',{text:value})));
+    }
+  }
+  function showStudent(student) {
+    if (!admin()) return;
+    detailStudent = student;
+    $('studentDetailTitle').textContent = student.nome || 'Dados do aluno';
+    profileInto($('studentProfile'),student);
+    $('studentPasswordValue').textContent = student.senha === null ? 'Senha não disponibilizada' : '••••••';
+    $('revealStudentPassword').disabled = student.senha === null;
+    $('revealStudentPassword').textContent = 'Mostrar senha';
+    $('studentDetail').showModal();
+  }
+  function openStudentEditor(student = null) {
+    if (!admin()) return;
+    editingStudent = student;
+    $('studentForm').reset();
+    const form = $('studentForm');
+    form.elements.nome.value = student?.nome || '';
+    form.elements.telefone.value = student?.telefone || '';
+    form.elements.senha.value = student?.senha || '';
+    form.elements.senha.type = 'password';
+    $('studentFormError').textContent = '';
+    $('studentDialogTitle').textContent = student ? 'Editar aluno' : 'Cadastrar aluno';
+    $('studentCreated').textContent = student ? 'Cadastro: '+dateLabel(student.cadastro)+(student.senha === null ? '. Informe uma senha numérica para salvar os dados.' : '.') : 'A data de cadastro é registrada automaticamente.';
+    setFormBusy(form,false);
+    $('studentDialog').showModal();
+    form.elements.nome.focus();
+  }
+  async function saveStudent(event) {
+    event.preventDefault(); if (!admin()) return;
+    const session = apiSession, version = generation, form = $('studentForm'), current = editingStudent;
+    let body;
+    try { body = CatequeseData.validateStudent(Object.fromEntries(new FormData(form)),students,current?.id || ''); }
+    catch (error) { $('studentFormError').textContent = error.message; return; }
+    setFormBusy(form,true); $('studentFormError').textContent = '';
+    let uncertain = false;
+    try {
+      await requestApi('/alunos'+(current?'/'+encodeURIComponent(current.id):''),{method:current?'PUT':'POST',body});
+      if (!sameSession(session,version)) return;
+      $('studentDialog').close();
+      await loadStudents(); notify(current?'Dados do aluno atualizados.':'Aluno cadastrado.');
+    } catch (error) { uncertain = !!error.uncertain; if (sameSession(session,version)) $('studentFormError').textContent = error.message; }
+    finally { setFormBusy(form,false); if (uncertain) form.querySelector('button.primary').disabled = true; }
+  }
+  function prepareRemoval(rows) {
+    if (!admin() || !rows.length) return;
+    pendingDeletes = [...new Map(rows.map(row=>[row.id,row])).values()];
+    $('removeStudentsTitle').textContent = pendingDeletes.length === 1 ? 'Remover este aluno?' : 'Remover '+pendingDeletes.length+' alunos?';
+    $('removeStudentsText').textContent = pendingDeletes.length === 1 ? pendingDeletes[0].nome+' será removido dos alunos cadastrados.' : 'Os '+pendingDeletes.length+' alunos selecionados serão removidos dos cadastros.';
+    $('removeStudentsError').textContent = '';
+    for (const b of $('removeStudentsDialog').querySelectorAll('button')) b.disabled = false;
+    $('removeStudentsDialog').showModal();
+  }
+  async function removeStudents() {
+    if (!admin() || !pendingDeletes.length) return;
+    const session = apiSession, version = generation, queue = [...pendingDeletes];
+    let count = 0, failure = '';
+    for (const b of $('removeStudentsDialog').querySelectorAll('button')) b.disabled = true;
+    for (const student of queue) {
+      if (!sameSession(session,version)) break;
+      $('removeStudentsError').textContent = 'Removendo '+(count+1)+' de '+queue.length+'…';
+      try { await requestApi('/alunos/'+encodeURIComponent(student.id),{method:'DELETE'}); count++; }
+      catch (error) { failure = error.message; break; }
+    }
+    if (!sameSession(session,version)) return;
+    pendingDeletes = [];
+    await loadStudents();
+    if (failure) {
+      $('removeStudentsError').textContent = count+' de '+queue.length+' removidos. '+failure+' Atualize e confira os alunos antes de repetir a operação.';
+      for (const b of $('removeStudentsDialog').querySelectorAll('[data-close]')) b.disabled = false;
+    } else {
+      $('removeStudentsDialog').close(); notify(count === 1?'Aluno removido.':count+' alunos removidos.');
+    }
+  }
+  function drawHistory(host, rows) {
+    host.replaceChildren();
+    for (const row of rows) host.append(node('div',{className:'history-row'},node('time',{datetime:row.data,text:dateLabel(row.data)}),node('span',{className:row.situacao === 'ausente'?'absent':'',text:row.situacao === 'presente'?'Presente':'Ausente'})));
+    if (!rows.length) empty(host,'Nenhuma frequência registrada.');
+  }
+  function drawTotals(host, rows) {
+    const counts = CatequeseData.totals(rows);
+    host.replaceChildren(node('div',{className:'attendance-total'},'Presenças',node('b',{text:counts.presencas})),node('div',{className:'attendance-total'},'Faltas',node('b',{text:counts.faltas})));
+  }
+  async function loadHistory(student) {
+    if (!admin()) return;
+    const session = apiSession, version = generation, ticket = ++historyTicket;
+    $('historyTitle').textContent = 'Frequência · '+(student.nome || 'Aluno');
+    $('historyStatus').textContent = 'Carregando histórico…';
+    $('historyTotals').replaceChildren(); $('historyRecords').replaceChildren();
+    $('historyDialog').showModal();
+    try {
+      const result = await requestApi('/frequencia/aluno/'+encodeURIComponent(student.id));
+      if (!sameSession(session,version) || ticket !== historyTicket) return;
+      const rows = CatequeseData.history(result);
+      drawTotals($('historyTotals'),rows); drawHistory($('historyRecords'),rows);
+      $('historyStatus').textContent = '';
+    } catch (error) { if (sameSession(session,version) && ticket === historyTicket) $('historyStatus').textContent = error.message; }
+  }
+  async function loadAttendance() {
+    if (!admin() || attendanceBusy) return;
+    const day = $('attendanceDate').value;
+    if (!dateOK(day)) { message('Informe uma data válida para a chamada.',true); return; }
+    if (attendanceDirty && attendanceDay !== day) { message('Salve a chamada atual antes de mudar de data.',true); $('attendanceDate').value = attendanceDay; return; }
+    if (attendanceDirty) { message('Salve as alterações da chamada antes de atualizar.',true); return; }
+    const session = apiSession, version = generation, ticket = ++attendanceTicket;
+    message('Carregando chamada…'); $('attendancePanel').hidden = true;
+    try {
+      const result = await requestApi('/frequencia/chamada?data='+encodeURIComponent(day));
+      if (!sameSession(session,version) || ticket !== attendanceTicket) return;
+      const rows = CatequeseData.callRows(result), ids = new Set();
+      if (rows.some(row => ids.has(row.id) || !ids.add(row.id))) throw Error('A chamada retornou alunos duplicados. Atualize antes de registrar.');
+      attendance = rows; originalAttendance = rows.map(row=>({...row})); attendanceDay = day; attendanceDirty = false;
+      $('attendancePanel').hidden = false; $('attendanceHeading').textContent = 'Chamada de '+dateLabel(day);
+      $('attendanceError').textContent = ''; drawAttendance(); message();
+    } catch (error) { if (sameSession(session,version) && ticket === attendanceTicket) message(error.message,true); }
+  }
+  function drawAttendance() {
+    const host = $('attendanceList'); host.replaceChildren();
+    for (const row of attendance) {
+      const options = node('div',{className:'attendance-options',role:'group','aria-label':'Frequência de '+row.nome});
+      for (const [value,label] of [['presente','Presente'],['ausente','Ausente']]) options.append(node('button',{'data-situation':value,'aria-pressed':row.situacao === value,text:label,onClick:()=>{ if (!admin() || attendanceBusy) return; row.situacao = value; attendanceDirty = true; drawAttendance(); }}));
+      host.append(node('div',{className:'attendance-row '+(row.situacao||'pending')},node('strong',{text:row.nome || 'Aluno sem nome'}),options));
+    }
+    if (!attendance.length) empty(host,'Não há alunos nesta chamada. Cadastre alunos antes de registrar a frequência.');
+    const count = attendance.filter(row=>row.situacao).length;
+    const pend = attendance.length - count, banner = $('attendanceCount');
+    banner.className = 'attendance-banner ' + (!attendance.length ? '' : pend ? 'warn' : attendanceDirty ? 'info' : 'ok');
+    banner.textContent = !attendance.length ? '' : pend ? 'Faltam '+pend+' de '+attendance.length+' alunos. Marque Presente ou Ausente em cada um.' : attendanceDirty ? 'Tudo marcado. Agora clique em “Salvar chamada” para gravar.' : 'Chamada registrada. Para corrigir, mude a situação e salve de novo.';
+    $('saveAttendance').disabled = attendanceBusy || !attendance.length || !attendanceDirty;
+    $('discardAttendance').disabled = attendanceBusy || !attendanceDirty;
+    $('allPresent').disabled = $('allAbsent').disabled = attendanceBusy || !attendance.length;
+    for (const button of host.querySelectorAll('button')) button.disabled = attendanceBusy;
+  }
+  async function saveAttendance() {
+    if (!admin() || attendanceBusy || !attendance.length || !attendanceDirty) return;
+    if (attendance.some(row=>!row.situacao)) { $('attendanceError').textContent = 'Ainda há alunos sem marcação. Marque Presente ou Ausente em cada um antes de salvar.'; document.querySelector('.attendance-row.pending')?.scrollIntoView({block:'center',behavior:'smooth'}); return; }
+    const session = apiSession, version = generation;
+    const body = {data:attendanceDay,registros:attendance.map(row=>({aluno_id:row.id,situacao:row.situacao}))};
+    attendanceBusy = true; drawAttendance(); $('attendanceError').textContent = '';
+    let uncertain = false;
+    try {
+      await requestApi('/frequencia',{method:'POST',body});
+      if (!sameSession(session,version)) return;
+      attendanceDirty = false; originalAttendance = attendance.map(row=>({...row})); notify('Chamada salva.'); previousCalls(); message('Frequência registrada para '+dateLabel(attendanceDay)+'.');
+    } catch (error) { uncertain = !!error.uncertain; if (sameSession(session,version)) $('attendanceError').textContent = error.message; }
+    finally {
+      if (sameSession(session,version)) { attendanceBusy = false; drawAttendance(); if (uncertain) { attendanceDirty = false; $('saveAttendance').disabled = true; message('Atualize a chamada para conferir o que foi registrado antes de tentar novamente.',true); } }
+    }
+  }
+  async function previousCalls() {
+    if (!admin()) return;
+    const session = apiSession, version = generation;
+    $('previousCalls').hidden = false; $('previousCalls').textContent = 'Carregando chamadas anteriores…';
+    try {
+      const result = await requestApi('/frequencia/chamadas');
+      if (!sameSession(session,version)) return;
+      const days = CatequeseData.calls(result); $('previousCalls').replaceChildren();
+      for (const day of days) $('previousCalls').append(node('button',{text:dateLabel(day),className:'call-chip','data-day':day,onClick:()=>{ if (attendanceDirty) { message('Salve a chamada atual antes de abrir outra data.',true); return; } $('attendanceDate').value = day; window.markActive?.(); loadAttendance(); }}));
+      if (!days.length) $('previousCalls').textContent = 'Nenhuma chamada anterior registrada.';
+    } catch (error) { if (sameSession(session,version)) $('previousCalls').textContent = error.message; }
+  }
+  async function loadMine() {
+    if (apiSession?.role !== 'aluno') return;
+    const session = apiSession, version = generation;
+    message('Carregando seus dados…');
+    myProfile = {...(session.profile || {}),telefone:session.profile?.telefone || session.telefone || ''};
+    profileInto($('myProfile'),myProfile);
+    $('myTotals').replaceChildren(); $('myHistory').replaceChildren();
+    try {
+      // This view never requests /alunos or another student's history.
+      const result = await requestApi('/frequencia/minha');
+      if (!sameSession(session,version) || apiSession.role !== 'aluno') return;
+      const extra = CatequeseData.profile(result);
+      for (const key of ['id','nome','telefone','cadastro']) if (extra[key]) myProfile[key] = extra[key];
+      profileInto($('myProfile'),myProfile);
+      ownHistory = CatequeseData.history(result);
+      drawTotals($('myTotals'),ownHistory); drawHistory($('myHistory'),ownHistory);
+      $('myProfileNote').textContent = myProfile.nome && myProfile.cadastro ? 'Se precisar corrigir algum dado, solicite ao catequista.' : 'Alguns dados cadastrais não foram disponibilizados. Solicite a conferência ao catequista.';
+      message();
+    } catch (error) { if (sameSession(session,version)) message(error.message,true); }
+  }
+  function drawTypes() {
+    $('typeList').replaceChildren();
+    for (const type of eventTypes) {
+      const mark = node('i',{'aria-hidden':'true'}); mark.style.backgroundColor = type.cor;
+      $('typeList').append(node('span',{className:'type-pill'},mark,type.nome));
+    }
+  }
+  async function loadTypes() {
+    if (!admin()) return;
+    const session = apiSession, version = generation;
+    drawTypes(); message('Carregando tipos de evento…');
+    try {
+      const result = await requestApi('/tipos-evento');
+      if (!sameSession(session,version)) return;
+      const rows = CatequeseData.list(result,['tipos_evento']);
+      if (rows.some(row=>typeof row.nome !== 'string' || !/^#[0-9a-f]{6}$/i.test(row.cor))) throw Error('Os tipos de evento retornados são inválidos.');
+      eventTypes = rows; drawTypes(); renderChrome(); message();
+    } catch (error) { if (sameSession(session,version)) message(error.message,true); }
+  }
+  async function saveType(event) {
+    event.preventDefault(); if (!admin()) return;
+    const nome = $('newTypeName').value.trim(), cor = $('newTypeColor').value;
+    if (!nome || !/^#[0-9a-f]{6}$/i.test(cor)) { $('typeError').textContent = 'Informe o nome e uma cor válida.'; return; }
+    if (eventTypes.some(type=>type.nome.toLowerCase() === nome.toLowerCase())) { $('typeError').textContent = 'Já existe um tipo com esse nome.'; return; }
+    const session = apiSession, version = generation, form = $('eventTypeForm');
+    setFormBusy(form,true); $('typeError').textContent = '';
+    let uncertain = false;
+    try { await requestApi('/tipos-evento',{method:'POST',body:{nome,cor}}); if (sameSession(session,version)) { $('newTypeName').value = ''; await loadTypes(); notify('Tipo de evento adicionado.'); } }
+    catch (error) { uncertain = !!error.uncertain; if (sameSession(session,version)) $('typeError').textContent = error.message; }
+    finally { setFormBusy(form,false); if (uncertain) form.querySelector('button.primary').disabled = true; }
+  }
+  async function changePassword(event) {
+    event.preventDefault(); if (!admin()) return;
+    const senha = $('newAdminPassword').value;
+    if (!senha.trim()) { $('passwordError').textContent = 'Informe a nova senha.'; return; }
+    const session = apiSession, version = generation, form = $('adminPasswordForm');
+    setFormBusy(form,true); $('passwordError').textContent = '';
+    let uncertain = false;
+    try {
+      await requestApi('/configuracoes/senha-admin',{method:'PUT',body:{nova_senha:senha}});
+      if (!sameSession(session,version)) return;
+      $('newAdminPassword').value = ''; clearSession(); remote = true; render(); openConnection(); notify('Senha administrativa alterada. Entre com a nova senha.');
+    } catch (error) { uncertain = !!error.uncertain; if (sameSession(session,version)) $('passwordError').textContent = error.message; }
+    finally { setFormBusy(form,false); if (uncertain) form.querySelector('button.primary').disabled = true; }
+  }
+  async function eraseAll() {
+    if (!admin() || eraseBusy || $('eraseWord').value.trim() !== 'DELETAR') return;
+    const session = apiSession, version = generation;
+    eraseBusy = true; $('eraseError').textContent = '';
+    for (const button of $('eraseDialog').querySelectorAll('button')) button.disabled = true;
+    let uncertain = false;
+    try {
+      await requestApi('/configuracoes/deletar-tudo',{method:'POST',body:{confirmacao:'DELETAR'}});
+      if (!sameSession(session,version)) return;
+      $('eraseDialog').close(); remoteEvents = []; eventTypes = [...defaultTypes]; reset(); paintShell(); render();
+      notify('Dados da catequese apagados.');
+    } catch (error) { uncertain = !!error.uncertain; if (sameSession(session,version)) $('eraseError').textContent = error.message; }
+    finally {
+      eraseBusy = false;
+      for (const button of $('eraseDialog').querySelectorAll('button')) button.disabled = false;
+      if (uncertain) $('confirmErase').disabled = true;
+    }
+  }
+  function init() {
+    for (const button of document.querySelectorAll('[data-page]')) button.addEventListener('click',()=>openPage(button.dataset.page));
+    $('settingsBtn').onclick = () => apiSession ? openPage(admin()?'config':'student') : openConnection();
+    $('workspaceReload').onclick = () => { if (page === 'students') loadStudents(); else if (page === 'attendance') loadAttendance(); else if (page === 'student') loadMine(); else if (page === 'config') loadTypes(); };
+    for (let month = 1; month <= 12; month++) $('studentMonth').append(node('option',{value:month,text:cap(format('2026-'+pad(month)+'-01',{month:'long'}))}));
+    $('studentFilters').onsubmit = event => { event.preventDefault(); loadStudents(); };
+    $('newStudent').onclick = () => openStudentEditor();
+    $('studentForm').onsubmit = saveStudent;
+    $('showStudentPassword').onchange = () => { $('studentForm').elements.senha.type = $('showStudentPassword').checked?'text':'password'; };
+    $('selectStudents').onchange = () => { selectedStudents = $('selectStudents').checked ? new Set(students.map(student=>student.id)) : new Set(); drawStudents(); };
+    $('deleteStudents').onclick = () => prepareRemoval(students.filter(student=>selectedStudents.has(student.id)));
+    $('confirmRemoveStudents').onclick = removeStudents;
+    $('revealStudentPassword').onclick = () => {
+      if (!admin() || detailStudent?.senha === null) return;
+      const visible = $('revealStudentPassword').textContent === 'Ocultar senha';
+      $('studentPasswordValue').textContent = visible?'••••••':detailStudent.senha;
+      $('revealStudentPassword').textContent = visible?'Mostrar senha':'Ocultar senha';
+    };
+    $('studentDetail').addEventListener('close',()=>{ $('studentPasswordValue').textContent = 'Senha oculta'; });
+    $('studentEditButton').onclick = () => { if (!admin() || !detailStudent) return; const row = detailStudent; $('studentDetail').close(); openStudentEditor(row); };
+    $('studentHistoryButton').onclick = () => { if (!admin() || !detailStudent) return; const row = detailStudent; $('studentDetail').close(); loadHistory(row); };
+    $('attendanceDateForm').onsubmit = event => { event.preventDefault(); loadAttendance(); };
+    $('showPreviousCalls').onclick = previousCalls;
+    for (const [id,value] of [['allPresent','presente'],['allAbsent','ausente']]) $(id).onclick = () => { if (!admin() || attendanceBusy) return; attendance.forEach(row=>row.situacao=value); attendanceDirty = true; drawAttendance(); };
+    $('saveAttendance').onclick = saveAttendance;
+    $('discardAttendance').onclick = () => { if (!admin() || attendanceBusy) return; attendance = originalAttendance.map(row=>({...row})); attendanceDirty = false; $('attendanceError').textContent = ''; drawAttendance(); message('Alterações da chamada descartadas.'); };
+    $('adminPasswordForm').onsubmit = changePassword;
+    $('showAdminPassword').onchange = () => { $('newAdminPassword').type = $('showAdminPassword').checked?'text':'password'; };
+    $('eventTypeForm').onsubmit = saveType;
+    $('eraseWord').oninput = () => { $('prepareErase').disabled = $('eraseWord').value.trim() !== 'DELETAR'; };
+    $('eraseForm').onsubmit = event => {
+      event.preventDefault(); if (!admin() || $('eraseWord').value.trim() !== 'DELETAR') return;
+      $('eraseError').textContent = ''; $('confirmErase').disabled = false; $('eraseDialog').showModal();
+    };
+    $('confirmErase').onclick = eraseAll;
+    window.addEventListener('beforeunload',event=>{ if (attendanceDirty) { event.preventDefault(); event.returnValue = ''; } });
+    sessionChanged();
+  }
+  return {init,paintShell,sessionChanged,reset,openPage,loadAttendance,unsaved:()=>attendanceDirty};
+})();
+function renderWorkspace() { CatequeseWorkspace.paintShell(); }
+function resetWorkspaceSession() { CatequeseWorkspace.reset(); }
+function workspaceSessionChanged() { CatequeseWorkspace.sessionChanged(); }
+workspaceReady = true;
+CatequeseWorkspace.init();
+
+</script>
+<script>
+(()=>{
+  $('showLoginPassword').onchange=e=>{$('loginPassword').type=e.target.checked?'text':'password'};
+  // telefone: aceita só números e formata como (85) 98888-1111
+  for(const el of [$('loginUser'),$('studentForm').elements.telefone]){
+    el.inputMode='numeric';el.maxLength=15;el.placeholder='(85) 99999-9999';
+    const fix=()=>{el.value=maskTel(el.value)};
+    el.addEventListener('input',fix);el.addEventListener('focus',fix);
+  }
+  // feriado e recesso não têm horário
+  $('eventType').addEventListener('change',()=>{
+    if(/^(feriado|recesso)$/i.test($('eventType').value)){$('allDay').checked=true;$('allDay').dispatchEvent(new Event('change'))}
+  });
+})();
+</script>
+<script>
+(()=>{
+  window.markActive=()=>document.querySelectorAll('#previousCalls [data-day]').forEach(b=>b.classList.toggle('active',b.dataset.day===$('attendanceDate').value));
+  $('attendanceDate').addEventListener('change',()=>{markActive();if($('attendanceDate').value)CatequeseWorkspace.loadAttendance()});
+  new MutationObserver(()=>markActive()).observe($('previousCalls'),{childList:true});
+})();
+</script>
+</html>
